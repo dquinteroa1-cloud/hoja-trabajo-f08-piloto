@@ -1,0 +1,8 @@
+# Nunca versionar datos reales ni libros diligenciados
+in/
+datos/
+*.xlsm
+*.pkl
+*.json
+__pycache__/
+.env

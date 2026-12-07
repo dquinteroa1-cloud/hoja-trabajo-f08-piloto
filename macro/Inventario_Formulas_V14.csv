@@ -1,0 +1,1258 @@
+﻿hoja;celda;tipo;formula;comentario
+PLANT_Acidez;H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Acidez;V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Acidez;C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Acidez;I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Acidez;Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Acidez;AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Acidez;C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Acidez;I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Acidez;Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Acidez;AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Acidez;C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Acidez;I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Acidez;Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Acidez;AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Acidez;C16;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Acidez;I16;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Acidez;Y16;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Acidez;AE16;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Acidez;C17;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Acidez;I17;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Acidez;Y17;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Acidez;AE17;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Acidez;P21;entrada;;Diligenciar: pendiente de pH obtenida en la comprobación trazable.
+PLANT_Acidez;AL21;entrada;;Entrada manual: escribir SOLO el valor numerico (sobrescribir el texto de relleno).
+PLANT_Acidez;M22;entrada;;Diligenciar: resultado de la comprobación intermedia de pH.
+PLANT_Acidez;AK22;formula;"=IF(OR($AL$21=""""),"""",IFERROR(($AL$21*1000*50)/204.22,""""))";PR-02 §5.3.3: Concentracion teorica BFL a partir de g/L de biftalato de potasio pesado (AB21), equivalencia a CaCO3.
+PLANT_Acidez;R23;entrada;;Entrada manual: escribir SOLO el valor numerico (sobrescribir el texto de relleno).
+PLANT_Acidez;AF24;entrada;;Diligenciar: identificación (código) de la bureta.
+PLANT_Acidez;AM24;entrada;;Diligenciar: factor/valor Y de corrección del certificado de calibración de la bureta.
+PLANT_Acidez;V27;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-02 no da la ecuacion de correccion de volumen de bureta (sale del certificado de calibracion). Entrada manual.
+PLANT_Acidez;AB27;formula;"=IF(OR($R$23="""",J27="""",V27=""""),"""",IFERROR(($R$23*J27)/(204.22*V27),""""))";PR-02 Std. Methods 2310B §5.3.1: Normalidad NaOH = (A*B)/(204.22*C). A=g/L biftalato (D23), B=alicuota mL (J27), C=mL NaOH corregido (V27).
+PLANT_Acidez;AB28;formula;"=IF(OR($R$23="""",J28="""",V28=""""),"""",IFERROR(($R$23*J28)/(204.22*V28),""""))";PR-02 §5.3.1 replica 2.
+PLANT_Acidez;AJ28;formula;"=IFERROR(AVERAGE(AB27:AB28),"""")";Normalidad final adoptada (promedio de duplicados de estandarizacion). Usada en todos los calculos de BM/BFL/muestras de esta hoja.
+PLANT_Acidez;AB29;formula;"=IF(OR(V29="""",J29=""""),"""",IFERROR((V29*$AJ$28*50000)/J29,""""))";PR-02 §5.3.2: Acidez (mg CaCO3/L) = (mL NaOH corregido * N * 50000)/mL alicuota. Blanco de Metodo, replica 1.
+PLANT_Acidez;AB30;formula;"=IF(OR(V30="""",J30=""""),"""",IFERROR((V30*$AJ$28*50000)/J30,""""))";PR-02 §5.3.2. Blanco de Metodo, replica 2.
+PLANT_Acidez;AJ30;formula;"=IFERROR(AVERAGE(AB29:AB30),"""")";"BM final (promedio duplicado). NOTA: esta celda reemplaza el rotulo ""BM (mg CaCO3/L)"" de la plantilla original -- el contexto de fila (D29) ya identifica el bloque."
+PLANT_Acidez;AB31;formula;"=IF(OR(V31="""",J31=""""),"""",IFERROR((V31*$AJ$28*50000)/J31,""""))";PR-02 §5.3.2. Blanco Fortificado de Laboratorio, replica 1.
+PLANT_Acidez;AB32;formula;"=IF(OR(V32="""",J32=""""),"""",IFERROR((V32*$AJ$28*50000)/J32,""""))";PR-02 §5.3.2. Blanco Fortificado de Laboratorio, replica 2.
+PLANT_Acidez;AJ32;formula;"=IFERROR(AVERAGE(AB31:AB32),"""")";"BFL final (promedio duplicado). Reemplaza el rotulo ""BFL (mg CaCO3/L)"" -- ver nota en AJ29."
+PLANT_Acidez;AJ33;formula;"=IF(OR(AJ32="""",AK22=""""),"""",IFERROR(AJ32/AK22,""""))";% Recuperacion BFL = medido/teorico. SUPUESTO: convencion estandar de laboratorio, PR-02 no da la ecuacion explicita (solo el criterio 80%-120%). Confirmar con FGN-MS02-02-P-02.
+PLANT_Acidez;H37;entrada;;Diligenciar: numero de OT.
+PLANT_Acidez;W37;entrada;;Diligenciar: hora de inicio.
+PLANT_Acidez;AA40;formula;"=IF(OR(U40="""",G40="""",$AJ$28=""""),"""",IFERROR(((U40*$AJ$28)-IF(OR($J$48="""",$P$48=""""),0,$J$48*$P$48))*50000/G40,""""))";SM 23a ed. 2310 B.5: Acidez (mg CaCO3/L) = [(A x B) - (C x D)] x 50 000 / mL muestra. A = mL NaOH corregido, B = N NaOH, C = mL H2SO4 del pretratamiento (J48), D = N H2SO4 (P48). Si no hubo pretratamiento, C x D = 0. PR-02 5.3.2.
+PLANT_Acidez;AF40;formula;"=IFERROR(AVERAGE(AA40:AA41),"""")";Concentracion final reportada (promedio duplicado), PR-02 §5.4.
+PLANT_Acidez;AL40;entrada;;PENDIENTE: PR-02 no da formula de incertidumbre expandida (solo fuentes cualitativas, §5.5). Entrada manual desde estudio de validacion.
+PLANT_Acidez;AP40;formula;"=IFERROR(ABS(AA40-AA41)/AVERAGE(AA40:AA41),"""")";%RPD entre duplicados. SUPUESTO: convencion estandar, PR-02 no da formula explicita (solo criterio <=20%).
+PLANT_Acidez;AA41;formula;"=IF(OR(U41="""",G41="""",$AJ$28=""""),"""",IFERROR(((U41*$AJ$28)-IF(OR($J$48="""",$P$48=""""),0,$J$48*$P$48))*50000/G41,""""))";SM 23a ed. 2310 B.5: Acidez (mg CaCO3/L) = [(A x B) - (C x D)] x 50 000 / mL muestra. A = mL NaOH corregido, B = N NaOH, C = mL H2SO4 del pretratamiento (J48), D = N H2SO4 (P48). Si no hubo pretratamiento, C x D = 0. PR-02 5.3.2.
+PLANT_Acidez;AA42;formula;"=IF(OR(U42="""",G42="""",$AJ$28=""""),"""",IFERROR(((U42*$AJ$28)-IF(OR($J$48="""",$P$48=""""),0,$J$48*$P$48))*50000/G42,""""))";SM 23a ed. 2310 B.5: Acidez (mg CaCO3/L) = [(A x B) - (C x D)] x 50 000 / mL muestra. A = mL NaOH corregido, B = N NaOH, C = mL H2SO4 del pretratamiento (J48), D = N H2SO4 (P48). Si no hubo pretratamiento, C x D = 0. PR-02 5.3.2.
+PLANT_Acidez;AF42;formula;"=IFERROR(AVERAGE(AA42:AA43),"""")";Concentracion final reportada (promedio duplicado), PR-02 §5.4.
+PLANT_Acidez;AL42;entrada;;PENDIENTE: PR-02 no da formula de incertidumbre expandida (solo fuentes cualitativas, §5.5). Entrada manual desde estudio de validacion.
+PLANT_Acidez;AP42;formula;"=IFERROR(ABS(AA42-AA43)/AVERAGE(AA42:AA43),"""")";%RPD entre duplicados. SUPUESTO: convencion estandar, PR-02 no da formula explicita (solo criterio <=20%).
+PLANT_Acidez;AA43;formula;"=IF(OR(U43="""",G43="""",$AJ$28=""""),"""",IFERROR(((U43*$AJ$28)-IF(OR($J$48="""",$P$48=""""),0,$J$48*$P$48))*50000/G43,""""))";SM 23a ed. 2310 B.5: Acidez (mg CaCO3/L) = [(A x B) - (C x D)] x 50 000 / mL muestra. A = mL NaOH corregido, B = N NaOH, C = mL H2SO4 del pretratamiento (J48), D = N H2SO4 (P48). Si no hubo pretratamiento, C x D = 0. PR-02 5.3.2.
+PLANT_Acidez;AA44;formula;"=IF(OR(U44="""",G44="""",$AJ$28=""""),"""",IFERROR(((U44*$AJ$28)-IF(OR($J$48="""",$P$48=""""),0,$J$48*$P$48))*50000/G44,""""))";SM 23a ed. 2310 B.5: Acidez (mg CaCO3/L) = [(A x B) - (C x D)] x 50 000 / mL muestra. A = mL NaOH corregido, B = N NaOH, C = mL H2SO4 del pretratamiento (J48), D = N H2SO4 (P48). Si no hubo pretratamiento, C x D = 0. PR-02 5.3.2.
+PLANT_Acidez;AF44;formula;"=IFERROR(AVERAGE(AA44:AA45),"""")";Concentracion final reportada (promedio duplicado), PR-02 §5.4.
+PLANT_Acidez;AL44;entrada;;PENDIENTE: PR-02 no da formula de incertidumbre expandida (solo fuentes cualitativas, §5.5). Entrada manual desde estudio de validacion.
+PLANT_Acidez;AP44;formula;"=IFERROR(ABS(AA44-AA45)/AVERAGE(AA44:AA45),"""")";%RPD entre duplicados. SUPUESTO: convencion estandar, PR-02 no da formula explicita (solo criterio <=20%).
+PLANT_Acidez;AA45;formula;"=IF(OR(U45="""",G45="""",$AJ$28=""""),"""",IFERROR(((U45*$AJ$28)-IF(OR($J$48="""",$P$48=""""),0,$J$48*$P$48))*50000/G45,""""))";SM 23a ed. 2310 B.5: Acidez (mg CaCO3/L) = [(A x B) - (C x D)] x 50 000 / mL muestra. A = mL NaOH corregido, B = N NaOH, C = mL H2SO4 del pretratamiento (J48), D = N H2SO4 (P48). Si no hubo pretratamiento, C x D = 0. PR-02 5.3.2.
+PLANT_Acidez;J48;entrada;;"Pretratamiento con H2O2/H2SO4 (SM 2310 B.4a): diligenciar volumen (mL) y normalidad del H2SO4 agregado; se descuenta en el calculo de cada muestra. Dejar vacio si no aplica."
+PLANT_Acidez;P48;entrada;;"Pretratamiento con H2O2/H2SO4 (SM 2310 B.4a): diligenciar volumen (mL) y normalidad del H2SO4 agregado; se descuenta en el calculo de cada muestra. Dejar vacio si no aplica."
+PLANT_Acidez;B51;entrada;;Diligenciar: observaciones.
+PLANT_Acidez;P52;entrada;;Nombre y firma del servidor.
+PLANT_Acidez;AH52;entrada;;Nombre y firma del perito par.
+PLANT_Alcalinidad;H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Alcalinidad;V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Alcalinidad;C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Alcalinidad;I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Alcalinidad;Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Alcalinidad;AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Alcalinidad;C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Alcalinidad;I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Alcalinidad;Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Alcalinidad;AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Alcalinidad;C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Alcalinidad;I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Alcalinidad;Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Alcalinidad;AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Alcalinidad;C16;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Alcalinidad;I16;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Alcalinidad;Y16;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Alcalinidad;AE16;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Alcalinidad;C17;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Alcalinidad;I17;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Alcalinidad;Y17;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Alcalinidad;AE17;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Alcalinidad;P21;entrada;;Diligenciar: pendiente de pH obtenida en la comprobación trazable.
+PLANT_Alcalinidad;AH21;entrada;;Entrada manual: escribir SOLO el valor numerico.
+PLANT_Alcalinidad;M22;entrada;;Diligenciar: resultado de la comprobación intermedia de pH.
+PLANT_Alcalinidad;AK22;formula;"=IF(OR($AH$21=""""),"""",IFERROR(($AH$21*1000*50)/53,""""))";PR-14 §5.3.3: Concentracion teorica BFL desde g/L Na2CO3 (AB21), equivalencia a CaCO3.
+PLANT_Alcalinidad;N23;entrada;;Entrada manual: escribir SOLO el valor numerico.
+PLANT_Alcalinidad;AF24;entrada;;Diligenciar: identificación (código) de la bureta.
+PLANT_Alcalinidad;AM24;entrada;;Diligenciar: factor/valor Y de corrección del certificado de calibración de la bureta.
+PLANT_Alcalinidad;V27;entrada;;PENDIENTE: PR-14 no da la ecuacion de correccion de volumen de bureta (certificado de calibracion). Entrada manual.
+PLANT_Alcalinidad;AB27;formula;"=IF(OR($N$23="""",J27="""",V27=""""),"""",IFERROR(($N$23*J27)/(53*V27),""""))";PR-14 §5.3.1: Normalidad acido = (A*B)/(53*C). A=g/L Na2CO3 (D23), B=alicuota mL (J27), C=mL acido corregido (V27).
+PLANT_Alcalinidad;AB28;formula;"=IF(OR($N$23="""",J28="""",V28=""""),"""",IFERROR(($N$23*J28)/(53*V28),""""))";PR-14 §5.3.1 replica 2.
+PLANT_Alcalinidad;AJ28;formula;"=IFERROR(AVERAGE(AB27:AB28),"""")";Normalidad final (promedio duplicado).
+PLANT_Alcalinidad;AB29;formula;"=IF(OR(V29="""",J29=""""),"""",IFERROR((V29*$AJ$28*50000)/J29,""""))";PR-14 §5.3.2: Alcalinidad (mg CaCO3/L)=(mL acido corregido*N*50000)/mL alicuota. Blanco de Metodo replica 1.
+PLANT_Alcalinidad;AB30;formula;"=IF(OR(V30="""",J30=""""),"""",IFERROR((V30*$AJ$28*50000)/J30,""""))";PR-14 §5.3.2. Blanco de Metodo replica 2.
+PLANT_Alcalinidad;AJ30;formula;"=IFERROR(AVERAGE(AB29:AB30),"""")";"BM final. Reemplaza el rotulo ""BM (mg CaCO3/L)"" -- contexto D29 identifica el bloque."
+PLANT_Alcalinidad;AB31;formula;"=IF(OR(V31="""",J31=""""),"""",IFERROR((V31*$AJ$28*50000)/J31,""""))";PR-14 §5.3.2. Blanco Fortificado de Laboratorio replica 1.
+PLANT_Alcalinidad;AB32;formula;"=IF(OR(V32="""",J32=""""),"""",IFERROR((V32*$AJ$28*50000)/J32,""""))";PR-14 §5.3.2. BFL replica 2.
+PLANT_Alcalinidad;AJ32;formula;"=IFERROR(AVERAGE(AB31:AB32),"""")";"BFL final. Reemplaza rotulo ""BFL (mg CaCO3/L)""."
+PLANT_Alcalinidad;AJ33;formula;"=IF(OR(AJ32="""",AK22=""""),"""",IFERROR(AJ32/AK22,""""))";% Recuperacion BFL. SUPUESTO: convencion estandar, PR-14 no da ecuacion explicita (criterio 80%-120%).
+PLANT_Alcalinidad;H37;entrada;;Diligenciar: numero de OT.
+PLANT_Alcalinidad;W37;entrada;;Diligenciar: hora de inicio.
+PLANT_Alcalinidad;AA40;formula;"=IF(OR(U40="""",G40=""""),"""",IFERROR((U40*$AJ$28*50000)/G40,""""))";PR-14 §5.3.2, muestra replica 1.
+PLANT_Alcalinidad;AF40;formula;"=IFERROR(ROUND(AVERAGE(AA40:AA41),1),"""")";Concentracion final, 1 decimal (PR-14 §5.4).
+PLANT_Alcalinidad;AL40;entrada;;PENDIENTE: PR-14 §5.5 solo da fuentes cualitativas de incertidumbre, sin ecuacion de combinacion. Entrada manual.
+PLANT_Alcalinidad;AP40;formula;"=IFERROR(ABS(AA40-AA41)/AVERAGE(AA40:AA41),"""")";%RPD. SUPUESTO: convencion estandar, no esta en PR-14 (criterio <=20%).
+PLANT_Alcalinidad;AA41;formula;"=IF(OR(U41="""",G41=""""),"""",IFERROR((U41*$AJ$28*50000)/G41,""""))";PR-14 §5.3.2, muestra replica 2.
+PLANT_Alcalinidad;AA42;formula;"=IF(OR(U42="""",G42=""""),"""",IFERROR((U42*$AJ$28*50000)/G42,""""))";PR-14 §5.3.2, muestra replica 1.
+PLANT_Alcalinidad;AF42;formula;"=IFERROR(ROUND(AVERAGE(AA42:AA43),1),"""")";Concentracion final, 1 decimal (PR-14 §5.4).
+PLANT_Alcalinidad;AL42;entrada;;PENDIENTE: PR-14 §5.5 solo da fuentes cualitativas de incertidumbre, sin ecuacion de combinacion. Entrada manual.
+PLANT_Alcalinidad;AP42;formula;"=IFERROR(ABS(AA42-AA43)/AVERAGE(AA42:AA43),"""")";%RPD. SUPUESTO: convencion estandar, no esta en PR-14 (criterio <=20%).
+PLANT_Alcalinidad;AA43;formula;"=IF(OR(U43="""",G43=""""),"""",IFERROR((U43*$AJ$28*50000)/G43,""""))";PR-14 §5.3.2, muestra replica 2.
+PLANT_Alcalinidad;AA44;formula;"=IF(OR(U44="""",G44=""""),"""",IFERROR((U44*$AJ$28*50000)/G44,""""))";PR-14 §5.3.2, muestra replica 1.
+PLANT_Alcalinidad;AF44;formula;"=IFERROR(ROUND(AVERAGE(AA44:AA45),1),"""")";Concentracion final, 1 decimal (PR-14 §5.4).
+PLANT_Alcalinidad;AL44;entrada;;PENDIENTE: PR-14 §5.5 solo da fuentes cualitativas de incertidumbre, sin ecuacion de combinacion. Entrada manual.
+PLANT_Alcalinidad;AP44;formula;"=IFERROR(ABS(AA44-AA45)/AVERAGE(AA44:AA45),"""")";%RPD. SUPUESTO: convencion estandar, no esta en PR-14 (criterio <=20%).
+PLANT_Alcalinidad;AA45;formula;"=IF(OR(U45="""",G45=""""),"""",IFERROR((U45*$AJ$28*50000)/G45,""""))";PR-14 §5.3.2, muestra replica 2.
+PLANT_Alcalinidad;AA46;formula;"=IF(OR(U46="""",G46=""""),"""",IFERROR((U46*$AJ$28*50000)/G46,""""))";PR-14 §5.3.2, muestra replica 1.
+PLANT_Alcalinidad;AF46;formula;"=IFERROR(ROUND(AVERAGE(AA46:AA47),1),"""")";Concentracion final, 1 decimal (PR-14 §5.4).
+PLANT_Alcalinidad;AL46;entrada;;PENDIENTE: PR-14 §5.5 solo da fuentes cualitativas de incertidumbre, sin ecuacion de combinacion. Entrada manual.
+PLANT_Alcalinidad;AP46;formula;"=IFERROR(ABS(AA46-AA47)/AVERAGE(AA46:AA47),"""")";%RPD. SUPUESTO: convencion estandar, no esta en PR-14 (criterio <=20%).
+PLANT_Alcalinidad;AA47;formula;"=IF(OR(U47="""",G47=""""),"""",IFERROR((U47*$AJ$28*50000)/G47,""""))";PR-14 §5.3.2, muestra replica 2.
+PLANT_Alcalinidad;B50;entrada;;Diligenciar: observaciones.
+PLANT_Alcalinidad;P51;entrada;;Nombre y firma del servidor.
+PLANT_Alcalinidad;AH51;entrada;;Nombre y firma del perito par.
+PLANT_Aniones;H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Aniones;V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Aniones;C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Aniones;I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Aniones;Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Aniones;AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Aniones;C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Aniones;I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Aniones;Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Aniones;AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Aniones;C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Aniones;I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Aniones;Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Aniones;AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Aniones;L21;entrada;;Anion de esta fila. SUPUESTO DE ORDEN: fila 21=Cl-, fila 22=SO4= -- PR-20 no rotula explicitamente estas filas, confirmar con el laboratorio antes de usar.
+PLANT_Aniones;L22;entrada;;Anion de esta fila. SUPUESTO DE ORDEN: fila 21=Cl-, fila 22=SO4= -- PR-20 no rotula explicitamente estas filas, confirmar con el laboratorio antes de usar.
+PLANT_Aniones;T28;formula;"=IF(O28="""","""",IFERROR((O28-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 21 (Cl⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;W28;formula;"=IF(OR(C28=""""),"""",IFERROR(T28/C28,""""))";% Recuperacion replica 1. SUPUESTO: convencion [E]/[T], PR-20 no da ecuacion explicita.
+PLANT_Aniones;AJ28;formula;"=IF(AE28="""","""",IFERROR((AE28-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 21 (Cl⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;AM28;formula;"=IF(OR(C28=""""),"""",IFERROR(AJ28/C28,""""))";% Recuperacion replica 2.
+PLANT_Aniones;AP28;formula;"=IFERROR(ABS(T28-AJ28)/AVERAGE(T28,AJ28),"""")";%RPD entre replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;T29;formula;"=IF(O29="""","""",IFERROR((O29-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 22 (SO₄²⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;W29;formula;"=IF(OR(C29=""""),"""",IFERROR(T29/C29,""""))";% Recuperacion replica 1. SUPUESTO: convencion [E]/[T], PR-20 no da ecuacion explicita.
+PLANT_Aniones;AJ29;formula;"=IF(AE29="""","""",IFERROR((AE29-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 22 (SO₄²⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;AM29;formula;"=IF(OR(C29=""""),"""",IFERROR(AJ29/C29,""""))";% Recuperacion replica 2.
+PLANT_Aniones;AP29;formula;"=IFERROR(ABS(T29-AJ29)/AVERAGE(T29,AJ29),"""")";%RPD entre replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;T34;formula;"=IF(O34="""","""",IFERROR((O34-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 21 (Cl⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;W34;formula;"=IF(OR(C34=""""),"""",IFERROR(T34/C34,""""))";% Recuperacion replica 1. SUPUESTO: convencion [E]/[T], PR-20 no da ecuacion explicita.
+PLANT_Aniones;AJ34;formula;"=IF(AE34="""","""",IFERROR((AE34-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 21 (Cl⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;AM34;formula;"=IF(OR(C34=""""),"""",IFERROR(AJ34/C34,""""))";% Recuperacion replica 2.
+PLANT_Aniones;AP34;formula;"=IFERROR(ABS(T34-AJ34)/AVERAGE(T34,AJ34),"""")";%RPD entre replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;T35;formula;"=IF(O35="""","""",IFERROR((O35-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 22 (SO₄²⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;W35;formula;"=IF(OR(C35=""""),"""",IFERROR(T35/C35,""""))";% Recuperacion replica 1. SUPUESTO: convencion [E]/[T], PR-20 no da ecuacion explicita.
+PLANT_Aniones;AJ35;formula;"=IF(AE35="""","""",IFERROR((AE35-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 22 (SO₄²⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;AM35;formula;"=IF(OR(C35=""""),"""",IFERROR(AJ35/C35,""""))";% Recuperacion replica 2.
+PLANT_Aniones;AP35;formula;"=IFERROR(ABS(T35-AJ35)/AVERAGE(T35,AJ35),"""")";%RPD entre replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;T40;formula;"=IF(O40="""","""",IFERROR((O40-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 21 (Cl⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;W40;formula;"=IF(OR(C40=""""),"""",IFERROR(T40/C40,""""))";% Recuperacion replica 1. SUPUESTO: convencion [E]/[T], PR-20 no da ecuacion explicita.
+PLANT_Aniones;AJ40;formula;"=IF(AE40="""","""",IFERROR((AE40-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 21 (Cl⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;AM40;formula;"=IF(OR(C40=""""),"""",IFERROR(AJ40/C40,""""))";% Recuperacion replica 2.
+PLANT_Aniones;AP40;formula;"=IFERROR(ABS(T40-AJ40)/AVERAGE(T40,AJ40),"""")";%RPD entre replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;T41;formula;"=IF(O41="""","""",IFERROR((O41-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 22 (SO₄²⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;W41;formula;"=IF(OR(C41=""""),"""",IFERROR(T41/C41,""""))";% Recuperacion replica 1. SUPUESTO: convencion [E]/[T], PR-20 no da ecuacion explicita.
+PLANT_Aniones;AJ41;formula;"=IF(AE41="""","""",IFERROR((AE41-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 22 (SO₄²⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;AM41;formula;"=IF(OR(C41=""""),"""",IFERROR(AJ41/C41,""""))";% Recuperacion replica 2.
+PLANT_Aniones;AP41;formula;"=IFERROR(ABS(T41-AJ41)/AVERAGE(T41,AJ41),"""")";%RPD entre replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;T47;formula;"=IF(O47="""","""",IFERROR((O47-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 21 (Cl⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;W47;formula;"=IF(OR(C47=""""),"""",IFERROR(T47/C47,""""))";% Recuperacion replica 1. SUPUESTO: convencion [E]/[T], PR-20 no da ecuacion explicita.
+PLANT_Aniones;AJ47;formula;"=IF(AE47="""","""",IFERROR((AE47-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 21 (Cl⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;AM47;formula;"=IF(OR(C47=""""),"""",IFERROR(AJ47/C47,""""))";% Recuperacion replica 2.
+PLANT_Aniones;AP47;formula;"=IFERROR(ABS(T47-AJ47)/AVERAGE(T47,AJ47),"""")";%RPD entre replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;T48;formula;"=IF(O48="""","""",IFERROR((O48-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 22 (SO₄²⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;W48;formula;"=IF(OR(C48=""""),"""",IFERROR(T48/C48,""""))";% Recuperacion replica 1. SUPUESTO: convencion [E]/[T], PR-20 no da ecuacion explicita.
+PLANT_Aniones;AJ48;formula;"=IF(AE48="""","""",IFERROR((AE48-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";"PR-20 5.3: [E] = (Area - intercepto)/pendiente con la curva de la fila 22 (SO₄²⁻). SUPUESTO de orden: primera fila de cada nivel = Cl-, segunda = SO4= (igual que la curva L21/L22); confirmar."
+PLANT_Aniones;AM48;formula;"=IF(OR(C48=""""),"""",IFERROR(AJ48/C48,""""))";% Recuperacion replica 2.
+PLANT_Aniones;AP48;formula;"=IFERROR(ABS(T48-AJ48)/AVERAGE(T48,AJ48),"""")";%RPD entre replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;M60;entrada;;Diligenciar: fecha del análisis (AAAA-MM-DD).
+PLANT_Aniones;R60;entrada;;Diligenciar: hora del análisis.
+PLANT_Aniones;E62;entrada;;Diligenciar: OT.
+PLANT_Aniones;R62;entrada;;Diligenciar: consecutivo.
+PLANT_Aniones;AH62;entrada;;Diligenciar: rótulo.
+PLANT_Aniones;J64;entrada;;Diligenciar: pH.
+PLANT_Aniones;X64;entrada;;Diligenciar: σ (conductividad).
+PLANT_Aniones;AL64;entrada;;Diligenciar: filtro 0,45 µm (Sí/No).
+PLANT_Aniones;K66;entrada;;Entrada manual: Alicuota (mL).
+PLANT_Aniones;Y66;entrada;;Entrada manual: Volumen Final / de dilucion (mL).
+PLANT_Aniones;AM66;formula;"=IF(OR(Y66="""",K66=""""),"""",IFERROR(Y66/K66,""""))";"PR-20 §5.3: Factor de Dilucion. CONVENCION A (recomendada, coincide con nota B94 ""ajustar [E] con el factor de dilucion""): VolFinal/Alicuota. CORREGIDO: antes esta formula estaba en la celda de rotulo (AE66/AE80) por error de mapeo; ahora esta en la celda de valor correcta."
+PLANT_Aniones;O70;formula;"=IF(OR(J70=""""),"""",IFERROR((J70-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($C$68 Cl-).
+PLANT_Aniones;S70;formula;"=IFERROR(O70*AM66,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;AK70;formula;"=IF(OR(AF70=""""),"""",IFERROR((AF70-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($Y$68 SO4=).
+PLANT_Aniones;AO70;formula;"=IFERROR(AK70*AM66,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;O71;formula;"=IF(OR(J71=""""),"""",IFERROR((J71-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($C$68 Cl-).
+PLANT_Aniones;S71;formula;"=IFERROR(O71*AM66,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;AK71;formula;"=IF(OR(AF71=""""),"""",IFERROR((AF71-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($Y$68 SO4=).
+PLANT_Aniones;AO71;formula;"=IFERROR(AK71*AM66,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;O72;formula;"=IF(OR(J72=""""),"""",IFERROR((J72-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($C$68 Cl-).
+PLANT_Aniones;S72;formula;"=IFERROR(O72*AM66,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;AK72;formula;"=IF(OR(AF72=""""),"""",IFERROR((AF72-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($Y$68 SO4=).
+PLANT_Aniones;AO72;formula;"=IFERROR(AK72*AM66,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;O73;formula;"=IF(OR(J73=""""),"""",IFERROR((J73-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($C$68 Cl-).
+PLANT_Aniones;S73;formula;"=IFERROR(O73*AM66,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;AK73;formula;"=IF(OR(AF73=""""),"""",IFERROR((AF73-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($Y$68 SO4=).
+PLANT_Aniones;AO73;formula;"=IFERROR(AK73*AM66,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;O74;formula;"=IF(OR(J74=""""),"""",IFERROR((J74-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($C$68 Cl-).
+PLANT_Aniones;S74;formula;"=IFERROR(O74*AM66,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;AK74;formula;"=IF(OR(AF74=""""),"""",IFERROR((AF74-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($Y$68 SO4=).
+PLANT_Aniones;AO74;formula;"=IFERROR(AK74*AM66,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;O75;formula;"=IFERROR(AVERAGE(O70:O74),"""")";Promedio [E] replicas Cl-.
+PLANT_Aniones;S75;formula;"=IFERROR(AVERAGE(S70:S74),"""")";Promedio [D] replicas Cl-.
+PLANT_Aniones;AK75;formula;"=IFERROR(AVERAGE(AK70:AK74),"""")";Promedio [E] SO4= de las replicas.
+PLANT_Aniones;AO75;formula;"=IFERROR(AVERAGE(AO70:AO74),"""")";Promedio [D] SO4= de las replicas.
+PLANT_Aniones;O76;entrada;;PENDIENTE: PR-20 §5.5 solo da tabla cualitativa de fuentes de incertidumbre. Entrada manual.
+PLANT_Aniones;S76;entrada;;PENDIENTE: PR-20 Sec.5.5 solo da tabla cualitativa de fuentes de incertidumbre. Entrada manual.
+PLANT_Aniones;AK76;entrada;;PENDIENTE: PR-20 Sec.5.5 solo da tabla cualitativa de fuentes de incertidumbre. Entrada manual.
+PLANT_Aniones;AO76;entrada;;PENDIENTE: PR-20 Sec.5.5 solo da tabla cualitativa de fuentes de incertidumbre. Entrada manual.
+PLANT_Aniones;O77;formula;"=IFERROR(ABS(O70-O71)/AVERAGE(O70,O71),"""")";%RPD entre 2 primeras replicas. SUPUESTO: PR-20 no aclara cual par comparar si hay >2 replicas.
+PLANT_Aniones;S77;formula;"=IFERROR(ABS(S70-S71)/AVERAGE(S70,S71),"""")";%RPD de [D] entre las 2 primeras replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;AK77;formula;"=IFERROR(ABS(AK70-AK71)/AVERAGE(AK70,AK71),"""")";%RPD SO4= entre las 2 primeras replicas. SUPUESTO: PR-20 no aclara cual par comparar si hay >2 replicas.
+PLANT_Aniones;AO77;formula;"=IFERROR(ABS(AO70-AO71)/AVERAGE(AO70,AO71),"""")";%RPD de [D] entre las 2 primeras replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;K80;entrada;;Entrada manual: Alicuota (mL).
+PLANT_Aniones;Y80;entrada;;Entrada manual: Volumen Final / de dilucion (mL).
+PLANT_Aniones;AM80;formula;"=IF(OR(Y80="""",K80=""""),"""",IFERROR(Y80/K80,""""))";"PR-20 §5.3: Factor de Dilucion. CONVENCION A (recomendada, coincide con nota B94 ""ajustar [E] con el factor de dilucion""): VolFinal/Alicuota. CORREGIDO: antes esta formula estaba en la celda de rotulo (AE66/AE80) por error de mapeo; ahora esta en la celda de valor correcta."
+PLANT_Aniones;O84;formula;"=IF(OR(J84=""""),"""",IFERROR((J84-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($C$68 Cl-).
+PLANT_Aniones;S84;formula;"=IFERROR(O84*AM80,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;AK84;formula;"=IF(OR(AF84=""""),"""",IFERROR((AF84-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($Y$68 SO4=).
+PLANT_Aniones;AO84;formula;"=IFERROR(AK84*AM80,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;O85;formula;"=IF(OR(J85=""""),"""",IFERROR((J85-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($C$68 Cl-).
+PLANT_Aniones;S85;formula;"=IFERROR(O85*AM80,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;AK85;formula;"=IF(OR(AF85=""""),"""",IFERROR((AF85-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($Y$68 SO4=).
+PLANT_Aniones;AO85;formula;"=IFERROR(AK85*AM80,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;O86;formula;"=IF(OR(J86=""""),"""",IFERROR((J86-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($C$68 Cl-).
+PLANT_Aniones;S86;formula;"=IFERROR(O86*AM80,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;AK86;formula;"=IF(OR(AF86=""""),"""",IFERROR((AF86-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($Y$68 SO4=).
+PLANT_Aniones;AO86;formula;"=IFERROR(AK86*AM80,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;O87;formula;"=IF(OR(J87=""""),"""",IFERROR((J87-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($C$68 Cl-).
+PLANT_Aniones;S87;formula;"=IFERROR(O87*AM80,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;AK87;formula;"=IF(OR(AF87=""""),"""",IFERROR((AF87-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($Y$68 SO4=).
+PLANT_Aniones;AO87;formula;"=IFERROR(AK87*AM80,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;O88;formula;"=IF(OR(J88=""""),"""",IFERROR((J88-INDEX($Q$21:$Q$22,1))/INDEX($X$21:$X$22,1),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($C$68 Cl-).
+PLANT_Aniones;S88;formula;"=IFERROR(O88*AM80,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;AK88;formula;"=IF(OR(AF88=""""),"""",IFERROR((AF88-INDEX($Q$21:$Q$22,2))/INDEX($X$21:$X$22,2),""""))";PR-20 §5.3: [E] mg/L a partir del area y la curva de calibracion ($Y$68 SO4=).
+PLANT_Aniones;AO88;formula;"=IFERROR(AK88*AM80,"""")";PR-20 §5.3: [D] mg/L = [E]*Factor de Dilucion (Convencion A, ver comentario en la celda del factor).
+PLANT_Aniones;O89;formula;"=IFERROR(AVERAGE(O84:O88),"""")";Promedio [E] replicas Cl-.
+PLANT_Aniones;S89;formula;"=IFERROR(AVERAGE(S84:S88),"""")";Promedio [D] replicas Cl-.
+PLANT_Aniones;AK89;formula;"=IFERROR(AVERAGE(AK84:AK88),"""")";Promedio [E] SO4= de las replicas.
+PLANT_Aniones;AO89;formula;"=IFERROR(AVERAGE(AO84:AO88),"""")";Promedio [D] SO4= de las replicas.
+PLANT_Aniones;O90;entrada;;PENDIENTE: PR-20 §5.5 solo da tabla cualitativa de fuentes de incertidumbre. Entrada manual.
+PLANT_Aniones;S90;entrada;;PENDIENTE: PR-20 Sec.5.5 solo da tabla cualitativa de fuentes de incertidumbre. Entrada manual.
+PLANT_Aniones;AK90;entrada;;PENDIENTE: PR-20 Sec.5.5 solo da tabla cualitativa de fuentes de incertidumbre. Entrada manual.
+PLANT_Aniones;AO90;entrada;;PENDIENTE: PR-20 Sec.5.5 solo da tabla cualitativa de fuentes de incertidumbre. Entrada manual.
+PLANT_Aniones;O91;formula;"=IFERROR(ABS(O84-O85)/AVERAGE(O84,O85),"""")";%RPD entre 2 primeras replicas. SUPUESTO: PR-20 no aclara cual par comparar si hay >2 replicas.
+PLANT_Aniones;S91;formula;"=IFERROR(ABS(S84-S85)/AVERAGE(S84,S85),"""")";%RPD de [D] entre las 2 primeras replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;AK91;formula;"=IFERROR(ABS(AK84-AK85)/AVERAGE(AK84,AK85),"""")";%RPD SO4= entre las 2 primeras replicas. SUPUESTO: PR-20 no aclara cual par comparar si hay >2 replicas.
+PLANT_Aniones;AO91;formula;"=IFERROR(ABS(AO84-AO85)/AVERAGE(AO84,AO85),"""")";%RPD de [D] entre las 2 primeras replicas. SUPUESTO: convencion estandar (criterio <20%).
+PLANT_Aniones;B102;entrada;;Diligenciar: observaciones.
+PLANT_Aniones;P103;entrada;;Nombre y firma del servidor.
+PLANT_Aniones;AH103;entrada;;Nombre y firma del perito par.
+PLANT_DBO (OD);H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_DBO (OD);V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_DBO (OD);C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (OD);I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (OD);Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (OD);AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (OD);C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (OD);I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (OD);Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (OD);AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (OD);C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (OD);I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (OD);Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (OD);AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (OD);M19;entrada;;Diligenciar: hora de inicio de incubación.
+PLANT_DBO (OD);Z19;entrada;;Diligenciar: temperatura medida (°C) de la incubadora.
+PLANT_DBO (OD);AM19;entrada;;Diligenciar: temperatura medida (°C) de la incubadora.
+PLANT_DBO (OD);M20;entrada;;Diligenciar: hora de lectura de OD final.
+PLANT_DBO (OD);Z20;entrada;;Temperatura corregida (°C) según certificado del termómetro. PENDIENTE: ecuación de corrección no dada en PR-22.
+PLANT_DBO (OD);AM20;entrada;;Temperatura corregida (°C) según certificado del termómetro. PENDIENTE: ecuación de corrección no dada en PR-22.
+PLANT_DBO (OD);AE24;formula;"=IF(OR(Q24="""",AA24=""""),"""",IFERROR(Q24-AA24,""""))";PR-22 §5.3: OD consumido BM = OD inicial - OD final. Replica 1.
+PLANT_DBO (OD);AI24;formula;"=IF(OR(AE24="""",AE25=""""),"""",IFERROR(AVERAGE(AE24,AE25),""""))";PR-22 §5.3: Promedio consumo OD del BM (criterio <=0,2mg/L, AI26).
+PLANT_DBO (OD);AE25;formula;"=IF(OR(Q25="""",AA25=""""),"""",IFERROR(Q25-AA25,""""))";idem replica 2.
+PLANT_DBO (OD);AB30;formula;"=IF(OR(N30="""",X30=""""),"""",IFERROR(N30-X30,""""))";PR-22 §5.3: DeltaOD blanco de cepa = B0-B5.
+PLANT_DBO (OD);AF30;formula;"=IF(OR(H30=""""),"""",IFERROR(AB30/H30,""""))";PR-22 §5.3: S individual = DeltaOD/mL de cepa (CB).
+PLANT_DBO (OD);AJ30;formula;"=IFERROR(AVERAGEIFS(AF30:AF33,AB30:AB33,"">=2"",X30:X33,"">=1""),"""")";PR-22 §5.3/criterio de validez: Promedio S, solo botellas con DeltaOD>=2,0 y OD final>=1,0.
+PLANT_DBO (OD);AN30;formula;"=IF(COUNTIFS(AB30:AB33,"">=2"",X30:X33,"">=1"")<2,"""",IFERROR((_xlfn.AGGREGATE(14,6,AF30:AF33/((AB30:AB33>=2)*(X30:X33>=1)),1)-_xlfn.AGGREGATE(15,6,AF30:AF33/((AB30:AB33>=2)*(X30:X33>=1)),1))/AJ30,""""))";"Diferencia (max-min)/promedio de S entre botellas validas de blanco de cepa. Criterio <= 30 % (PR-22 5.7; SM 5210 B.6d)."
+PLANT_DBO (OD);AB31;formula;"=IF(OR(N31="""",X31=""""),"""",IFERROR(N31-X31,""""))";PR-22 §5.3: DeltaOD blanco de cepa = B0-B5.
+PLANT_DBO (OD);AF31;formula;"=IF(OR(H31=""""),"""",IFERROR(AB31/H31,""""))";PR-22 §5.3: S individual = DeltaOD/mL de cepa (CB).
+PLANT_DBO (OD);AB32;formula;"=IF(OR(N32="""",X32=""""),"""",IFERROR(N32-X32,""""))";PR-22 §5.3: DeltaOD blanco de cepa = B0-B5.
+PLANT_DBO (OD);AF32;formula;"=IF(OR(H32=""""),"""",IFERROR(AB32/H32,""""))";PR-22 §5.3: S individual = DeltaOD/mL de cepa (CB).
+PLANT_DBO (OD);AB33;formula;"=IF(OR(N33="""",X33=""""),"""",IFERROR(N33-X33,""""))";PR-22 §5.3: DeltaOD blanco de cepa = B0-B5.
+PLANT_DBO (OD);AF33;formula;"=IF(OR(H33=""""),"""",IFERROR(AB33/H33,""""))";PR-22 §5.3: S individual = DeltaOD/mL de cepa (CB).
+PLANT_DBO (OD);AD38;formula;"=IF(OR(P38="""",Z38=""""),"""",IFERROR(P38-Z38,""""))";PR-22 §5.3: DeltaOD BFL.
+PLANT_DBO (OD);AH38;formula;"=IF(OR(G38="""",J38=""""),"""",IFERROR((AD38-$AJ$30*G38)*300/J38,""""))";DBO5 BFL = [(ODi-ODf) - S x Cepa] x 300 / volumen GAG (mL). SM 5210 B.7a: P = fraccion volumetrica del patron GGA en la botella de 300 mL (confirma el supuesto anterior).
+PLANT_DBO (OD);AL38;formula;"=IFERROR(AVERAGEIFS(AH38:AH41,AD38:AD41,"">=2"",Z38:Z41,"">=1""),"""")";Promedio DBO5 BFL, solo botellas validas.
+PLANT_DBO (OD);AP38;formula;"=IF(COUNTIFS(AD38:AD41,"">=2"",Z38:Z41,"">=1"")<2,"""",IFERROR((_xlfn.AGGREGATE(14,6,AH38:AH41/((AD38:AD41>=2)*(Z38:Z41>=1)),1)-_xlfn.AGGREGATE(15,6,AH38:AH41/((AD38:AD41>=2)*(Z38:Z41>=1)),1))/AL38,""""))";"RPD de los BFL validos = (max-min)/promedio. Criterio <= 30 % (PR-22 5.7). Promedio dentro de limites de carta de control del laboratorio; referencia SM 5210 B: GGA 198 +- 30,5 mg/L."
+PLANT_DBO (OD);AD39;formula;"=IF(OR(P39="""",Z39=""""),"""",IFERROR(P39-Z39,""""))";PR-22 §5.3: DeltaOD BFL.
+PLANT_DBO (OD);AH39;formula;"=IF(OR(G39="""",J39=""""),"""",IFERROR((AD39-$AJ$30*G39)*300/J39,""""))";DBO5 BFL = [(ODi-ODf) - S x Cepa] x 300 / volumen GAG (mL). SM 5210 B.7a: P = fraccion volumetrica del patron GGA en la botella de 300 mL (confirma el supuesto anterior).
+PLANT_DBO (OD);AD40;formula;"=IF(OR(P40="""",Z40=""""),"""",IFERROR(P40-Z40,""""))";PR-22 §5.3: DeltaOD BFL.
+PLANT_DBO (OD);AH40;formula;"=IF(OR(G40="""",J40=""""),"""",IFERROR((AD40-$AJ$30*G40)*300/J40,""""))";DBO5 BFL = [(ODi-ODf) - S x Cepa] x 300 / volumen GAG (mL). SM 5210 B.7a: P = fraccion volumetrica del patron GGA en la botella de 300 mL (confirma el supuesto anterior).
+PLANT_DBO (OD);AD41;formula;"=IF(OR(P41="""",Z41=""""),"""",IFERROR(P41-Z41,""""))";PR-22 §5.3: DeltaOD BFL.
+PLANT_DBO (OD);AH41;formula;"=IF(OR(G41="""",J41=""""),"""",IFERROR((AD41-$AJ$30*G41)*300/J41,""""))";DBO5 BFL = [(ODi-ODf) - S x Cepa] x 300 / volumen GAG (mL). SM 5210 B.7a: P = fraccion volumetrica del patron GGA en la botella de 300 mL (confirma el supuesto anterior).
+PLANT_DBO (OD);R46;entrada;;Diligenciar: numero de OT.
+PLANT_DBO (OD);AH46;entrada;;Diligenciar: hora de inicio del análisis.
+PLANT_DBO (OD);G48;entrada;;Diligenciar: código de laboratorio de la muestra.
+PLANT_DBO (OD);Y48;entrada;;Diligenciar: código de laboratorio de la muestra.
+PLANT_DBO (OD);G49;entrada;;Diligenciar: DQO estimado (mg/L), usado para elegir la dilución, PR-22.
+PLANT_DBO (OD);Y49;entrada;;Diligenciar: DQO estimado (mg/L), usado para elegir la dilución, PR-22.
+PLANT_DBO (OD);G50;entrada;;Diligenciar: pH inicial.
+PLANT_DBO (OD);Y50;entrada;;Diligenciar: pH inicial.
+PLANT_DBO (OD);G51;entrada;;Diligenciar: pH final.
+PLANT_DBO (OD);Y51;entrada;;Diligenciar: pH final.
+PLANT_DBO (OD);G52;entrada;;Diligenciar: cloro residual (mg/L).
+PLANT_DBO (OD);Y52;entrada;;Diligenciar: cloro residual (mg/L).
+PLANT_DBO (OD);G53;entrada;;Diligenciar: volumen de Na2SO3 (mL) si se requirió declorar.
+PLANT_DBO (OD);Y53;entrada;;Diligenciar: volumen de Na2SO3 (mL) si se requirió declorar.
+PLANT_DBO (OD);G59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);J59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);M59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);P59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);S59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);V59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);Y59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);AB59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);AE59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);AH59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);AK59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);AN59;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);G61;formula;"=IF(OR(G57="""",G60=""""),"""",IFERROR(G57-G60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);J61;formula;"=IF(OR(J57="""",J60=""""),"""",IFERROR(J57-J60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);M61;formula;"=IF(OR(M57="""",M60=""""),"""",IFERROR(M57-M60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);P61;formula;"=IF(OR(P57="""",P60=""""),"""",IFERROR(P57-P60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);S61;formula;"=IF(OR(S57="""",S60=""""),"""",IFERROR(S57-S60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);V61;formula;"=IF(OR(V57="""",V60=""""),"""",IFERROR(V57-V60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);Y61;formula;"=IF(OR(Y57="""",Y60=""""),"""",IFERROR(Y57-Y60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);AB61;formula;"=IF(OR(AB57="""",AB60=""""),"""",IFERROR(AB57-AB60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);AE61;formula;"=IF(OR(AE57="""",AE60=""""),"""",IFERROR(AE57-AE60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);AH61;formula;"=IF(OR(AH57="""",AH60=""""),"""",IFERROR(AH57-AH60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);AK61;formula;"=IF(OR(AK57="""",AK60=""""),"""",IFERROR(AK57-AK60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);AN61;formula;"=IF(OR(AN57="""",AN60=""""),"""",IFERROR(AN57-AN60,""""))";PR-22 §5.3: DeltaOD dilucion = M0-M5.
+PLANT_DBO (OD);G62;formula;"=IF(OR(G56="""",G54=""""),"""",IFERROR((G61-$AJ$30*G56)*300/G54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);J62;formula;"=IF(OR(J56="""",J54=""""),"""",IFERROR((J61-$AJ$30*J56)*300/J54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);M62;formula;"=IF(OR(M56="""",M54=""""),"""",IFERROR((M61-$AJ$30*M56)*300/M54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);P62;formula;"=IF(OR(P56="""",P54=""""),"""",IFERROR((P61-$AJ$30*P56)*300/P54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);S62;formula;"=IF(OR(S56="""",S54=""""),"""",IFERROR((S61-$AJ$30*S56)*300/S54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);V62;formula;"=IF(OR(V56="""",V54=""""),"""",IFERROR((V61-$AJ$30*V56)*300/V54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);Y62;formula;"=IF(OR(Y56="""",Y54=""""),"""",IFERROR((Y61-$AJ$30*Y56)*300/Y54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);AB62;formula;"=IF(OR(AB56="""",AB54=""""),"""",IFERROR((AB61-$AJ$30*AB56)*300/AB54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);AE62;formula;"=IF(OR(AE56="""",AE54=""""),"""",IFERROR((AE61-$AJ$30*AE56)*300/AE54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);AH62;formula;"=IF(OR(AH56="""",AH54=""""),"""",IFERROR((AH61-$AJ$30*AH56)*300/AH54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);AK62;formula;"=IF(OR(AK56="""",AK54=""""),"""",IFERROR((AK61-$AJ$30*AK56)*300/AK54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);AN62;formula;"=IF(OR(AN56="""",AN54=""""),"""",IFERROR((AN61-$AJ$30*AN56)*300/AN54,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);G63;formula;"=IF(COUNT(G62:X62)=0,"""",IF(COUNTIFS(G61:X61,"">=2"",G60:X60,"">=1"")>0,AVERAGEIFS(G62:X62,G61:X61,"">=2"",G60:X60,"">=1""),IF(COUNTIF(G60:X60,"">=1"")=0,"">""&TEXT(INDEX(G62:X62,MATCH(MAX(G60:X60),G60:X60,0)),""0""),""<""&TEXT(INDEX(G62:X62,MATCH(MAX(G54:X54),G54:X54,0)),""0""))))";"PR-22 5.3-5.4 / SM 5210 B.7: promedio de la DBO5 de las botellas validas (consumo >= 2,0 mg/L y OD residual >= 1,0 mg/L). Si todas tienen OD residual < 1,0: ""> valor"" de la botella con mayor OD final. Si todas consumen < 2,0: ""< valor"" de la botella con mayor alicuota. Sin decimales."
+PLANT_DBO (OD);Y63;formula;"=IF(COUNT(Y62:AP62)=0,"""",IF(COUNTIFS(Y61:AP61,"">=2"",Y60:AP60,"">=1"")>0,AVERAGEIFS(Y62:AP62,Y61:AP61,"">=2"",Y60:AP60,"">=1""),IF(COUNTIF(Y60:AP60,"">=1"")=0,"">""&TEXT(INDEX(Y62:AP62,MATCH(MAX(Y60:AP60),Y60:AP60,0)),""0""),""<""&TEXT(INDEX(Y62:AP62,MATCH(MAX(Y54:AP54),Y54:AP54,0)),""0""))))";"PR-22 5.3-5.4 / SM 5210 B.7: promedio de la DBO5 de las botellas validas (consumo >= 2,0 mg/L y OD residual >= 1,0 mg/L). Si todas tienen OD residual < 1,0: ""> valor"" de la botella con mayor OD final. Si todas consumen < 2,0: ""< valor"" de la botella con mayor alicuota. Sin decimales."
+PLANT_DBO (OD);AR63;entrada;;Incertidumbre estandar relativa (k=1) del metodo DBO5 por electrodo, del estudio de validacion. PENDIENTE: valor del laboratorio. U = 2 x u_rel x resultado, 2 cifras significativas (PR-22 5.4).
+PLANT_DBO (OD);G64;formula;"=IFERROR(IF(NOT(ISNUMBER(G63)),IF(G63="""","""",""N.A.""),IF($AR$63="""","""",ROUND(2*$AR$63*G63,1-INT(LOG10(2*$AR$63*G63))))),"""")";"U = 2 x u_rel x promedio (k=2, GUM 6.2), 2 cifras significativas (PR-22 5.4). u_rel en AR63. ""N.A."" si el resultado es ""<"" o "">""."
+PLANT_DBO (OD);Y64;formula;"=IFERROR(IF(NOT(ISNUMBER(Y63)),IF(Y63="""","""",""N.A.""),IF($AR$63="""","""",ROUND(2*$AR$63*Y63,1-INT(LOG10(2*$AR$63*Y63))))),"""")";"U = 2 x u_rel x promedio (k=2, GUM 6.2), 2 cifras significativas (PR-22 5.4). u_rel en AR63. ""N.A."" si el resultado es ""<"" o "">""."
+PLANT_DBO (OD);G65;formula;"=IF(COUNTIFS(G61:X61,"">=2"",G60:X60,"">=1"")<2,"""",IFERROR((_xlfn.AGGREGATE(14,6,G62:X62/((G61:X61>=2)*(G60:X60>=1)),1)-_xlfn.AGGREGATE(15,6,G62:X62/((G61:X61>=2)*(G60:X60>=1)),1))/G63,""""))";RPD entre las DBO5 de las diluciones validas = (max-min)/promedio. Criterio <= 30 % (PR-22 5.7).
+PLANT_DBO (OD);Y65;formula;"=IF(COUNTIFS(Y61:AP61,"">=2"",Y60:AP60,"">=1"")<2,"""",IFERROR((_xlfn.AGGREGATE(14,6,Y62:AP62/((Y61:AP61>=2)*(Y60:AP60>=1)),1)-_xlfn.AGGREGATE(15,6,Y62:AP62/((Y61:AP61>=2)*(Y60:AP60>=1)),1))/Y63,""""))";RPD entre las DBO5 de las diluciones validas = (max-min)/promedio. Criterio <= 30 % (PR-22 5.7).
+PLANT_DBO (OD);G74;entrada;;Diligenciar: codigo de laboratorio de la muestra.
+PLANT_DBO (OD);Y74;entrada;;Diligenciar: codigo de laboratorio de la muestra.
+PLANT_DBO (OD);G75;entrada;;Diligenciar: DQO estimado (mg/L), usado para elegir la dilucion, PR-22.
+PLANT_DBO (OD);Y75;entrada;;Diligenciar: DQO estimado (mg/L), usado para elegir la dilucion, PR-22.
+PLANT_DBO (OD);G76;entrada;;Diligenciar: pH inicial de la muestra.
+PLANT_DBO (OD);Y76;entrada;;Diligenciar: pH inicial de la muestra.
+PLANT_DBO (OD);G77;entrada;;Diligenciar: pH final de la muestra.
+PLANT_DBO (OD);Y77;entrada;;Diligenciar: pH final de la muestra.
+PLANT_DBO (OD);G78;entrada;;Diligenciar: cloro residual (mg/L).
+PLANT_DBO (OD);Y78;entrada;;Diligenciar: cloro residual (mg/L).
+PLANT_DBO (OD);G79;entrada;;Diligenciar: volumen de Na2SO3 (mL) si se requirio declorar.
+PLANT_DBO (OD);Y79;entrada;;Diligenciar: volumen de Na2SO3 (mL) si se requirio declorar.
+PLANT_DBO (OD);G80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);J80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);M80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);P80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);S80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);V80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);Y80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);AB80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);AE80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);AH80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);AK80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);AN80;entrada;;Diligenciar: alicuota (mL) de esta botella/dilucion.
+PLANT_DBO (OD);G81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);J81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);M81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);P81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);S81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);V81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);Y81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);AB81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);AE81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);AH81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);AK81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);AN81;entrada;;Diligenciar: identificador de la botella.
+PLANT_DBO (OD);G82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);J82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);M82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);P82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);S82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);V82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);Y82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);AB82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);AE82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);AH82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);AK82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);AN82;entrada;;Diligenciar: mL de cepa (siembra) adicionados a esta botella.
+PLANT_DBO (OD);G83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);J83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);M83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);P83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);S83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);V83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);Y83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);AB83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);AE83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);AH83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);AK83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);AN83;entrada;;Diligenciar: OD inicial (mg/L), PR-22 (M0).
+PLANT_DBO (OD);G84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);J84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);M84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);P84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);S84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);V84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);Y84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);AB84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);AE84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);AH84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);AK84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);AN84;entrada;;Diligenciar: temperatura medida (grados C).
+PLANT_DBO (OD);G85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);J85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);M85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);P85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);S85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);V85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);Y85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);AB85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);AE85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);AH85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);AK85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);AN85;entrada;;PENDIENTE (ver INSTALACION_Y_USO.md): PR-22 no da la ecuacion de correccion de temperatura del termometro/certificado. Entrada manual.
+PLANT_DBO (OD);G86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);J86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);M86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);P86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);S86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);V86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);Y86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);AB86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);AE86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);AH86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);AK86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);AN86;entrada;;Diligenciar: OD final (mg/L) tras 5 dias de incubacion, PR-22 (M5).
+PLANT_DBO (OD);G87;formula;"=IF(OR(G83="""",G86=""""),"""",IFERROR(G83-G86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);J87;formula;"=IF(OR(J83="""",J86=""""),"""",IFERROR(J83-J86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);M87;formula;"=IF(OR(M83="""",M86=""""),"""",IFERROR(M83-M86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);P87;formula;"=IF(OR(P83="""",P86=""""),"""",IFERROR(P83-P86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);S87;formula;"=IF(OR(S83="""",S86=""""),"""",IFERROR(S83-S86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);V87;formula;"=IF(OR(V83="""",V86=""""),"""",IFERROR(V83-V86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);Y87;formula;"=IF(OR(Y83="""",Y86=""""),"""",IFERROR(Y83-Y86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);AB87;formula;"=IF(OR(AB83="""",AB86=""""),"""",IFERROR(AB83-AB86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);AE87;formula;"=IF(OR(AE83="""",AE86=""""),"""",IFERROR(AE83-AE86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);AH87;formula;"=IF(OR(AH83="""",AH86=""""),"""",IFERROR(AH83-AH86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);AK87;formula;"=IF(OR(AK83="""",AK86=""""),"""",IFERROR(AK83-AK86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);AN87;formula;"=IF(OR(AN83="""",AN86=""""),"""",IFERROR(AN83-AN86,""""))";PR-22 Sec.5.3: DeltaOD = OD inicial - OD final (M0-M5).
+PLANT_DBO (OD);G88;formula;"=IF(OR(G82="""",G80=""""),"""",IFERROR((G87-$AJ$30*G82)*300/G80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);J88;formula;"=IF(OR(J82="""",J80=""""),"""",IFERROR((J87-$AJ$30*J82)*300/J80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);M88;formula;"=IF(OR(M82="""",M80=""""),"""",IFERROR((M87-$AJ$30*M82)*300/M80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);P88;formula;"=IF(OR(P82="""",P80=""""),"""",IFERROR((P87-$AJ$30*P82)*300/P80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);S88;formula;"=IF(OR(S82="""",S80=""""),"""",IFERROR((S87-$AJ$30*S82)*300/S80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);V88;formula;"=IF(OR(V82="""",V80=""""),"""",IFERROR((V87-$AJ$30*V82)*300/V80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);Y88;formula;"=IF(OR(Y82="""",Y80=""""),"""",IFERROR((Y87-$AJ$30*Y82)*300/Y80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);AB88;formula;"=IF(OR(AB82="""",AB80=""""),"""",IFERROR((AB87-$AJ$30*AB82)*300/AB80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);AE88;formula;"=IF(OR(AE82="""",AE80=""""),"""",IFERROR((AE87-$AJ$30*AE82)*300/AE80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);AH88;formula;"=IF(OR(AH82="""",AH80=""""),"""",IFERROR((AH87-$AJ$30*AH82)*300/AH80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);AK88;formula;"=IF(OR(AK82="""",AK80=""""),"""",IFERROR((AK87-$AJ$30*AK82)*300/AK80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);AN88;formula;"=IF(OR(AN82="""",AN80=""""),"""",IFERROR((AN87-$AJ$30*AN82)*300/AN80,""""))";"DBO5 de la botella = [(ODi-ODf) - S x Cepa] x 300/alicuota (PR-22 5.3; SM 5210 B.7a). En rojo si la botella no es valida (consumo < 2,0 mg/L u OD residual < 1,0 mg/L) y no entra al promedio."
+PLANT_DBO (OD);G89;formula;"=IF(COUNT(G88:X88)=0,"""",IF(COUNTIFS(G87:X87,"">=2"",G86:X86,"">=1"")>0,AVERAGEIFS(G88:X88,G87:X87,"">=2"",G86:X86,"">=1""),IF(COUNTIF(G86:X86,"">=1"")=0,"">""&TEXT(INDEX(G88:X88,MATCH(MAX(G86:X86),G86:X86,0)),""0""),""<""&TEXT(INDEX(G88:X88,MATCH(MAX(G80:X80),G80:X80,0)),""0""))))";"PR-22 5.3-5.4 / SM 5210 B.7: promedio de la DBO5 de las botellas validas (consumo >= 2,0 mg/L y OD residual >= 1,0 mg/L). Si todas tienen OD residual < 1,0: ""> valor"" de la botella con mayor OD final. Si todas consumen < 2,0: ""< valor"" de la botella con mayor alicuota. Sin decimales."
+PLANT_DBO (OD);Y89;formula;"=IF(COUNT(Y88:AP88)=0,"""",IF(COUNTIFS(Y87:AP87,"">=2"",Y86:AP86,"">=1"")>0,AVERAGEIFS(Y88:AP88,Y87:AP87,"">=2"",Y86:AP86,"">=1""),IF(COUNTIF(Y86:AP86,"">=1"")=0,"">""&TEXT(INDEX(Y88:AP88,MATCH(MAX(Y86:AP86),Y86:AP86,0)),""0""),""<""&TEXT(INDEX(Y88:AP88,MATCH(MAX(Y80:AP80),Y80:AP80,0)),""0""))))";"PR-22 5.3-5.4 / SM 5210 B.7: promedio de la DBO5 de las botellas validas (consumo >= 2,0 mg/L y OD residual >= 1,0 mg/L). Si todas tienen OD residual < 1,0: ""> valor"" de la botella con mayor OD final. Si todas consumen < 2,0: ""< valor"" de la botella con mayor alicuota. Sin decimales."
+PLANT_DBO (OD);G90;formula;"=IFERROR(IF(NOT(ISNUMBER(G89)),IF(G89="""","""",""N.A.""),IF($AR$63="""","""",ROUND(2*$AR$63*G89,1-INT(LOG10(2*$AR$63*G89))))),"""")";"U = 2 x u_rel x promedio (k=2, GUM 6.2), 2 cifras significativas (PR-22 5.4). u_rel en AR63. ""N.A."" si el resultado es ""<"" o "">""."
+PLANT_DBO (OD);Y90;formula;"=IFERROR(IF(NOT(ISNUMBER(Y89)),IF(Y89="""","""",""N.A.""),IF($AR$63="""","""",ROUND(2*$AR$63*Y89,1-INT(LOG10(2*$AR$63*Y89))))),"""")";"U = 2 x u_rel x promedio (k=2, GUM 6.2), 2 cifras significativas (PR-22 5.4). u_rel en AR63. ""N.A."" si el resultado es ""<"" o "">""."
+PLANT_DBO (OD);G91;formula;"=IF(COUNTIFS(G87:X87,"">=2"",G86:X86,"">=1"")<2,"""",IFERROR((_xlfn.AGGREGATE(14,6,G88:X88/((G87:X87>=2)*(G86:X86>=1)),1)-_xlfn.AGGREGATE(15,6,G88:X88/((G87:X87>=2)*(G86:X86>=1)),1))/G89,""""))";RPD entre las DBO5 de las diluciones validas = (max-min)/promedio. Criterio <= 30 % (PR-22 5.7).
+PLANT_DBO (OD);Y91;formula;"=IF(COUNTIFS(Y87:AP87,"">=2"",Y86:AP86,"">=1"")<2,"""",IFERROR((_xlfn.AGGREGATE(14,6,Y88:AP88/((Y87:AP87>=2)*(Y86:AP86>=1)),1)-_xlfn.AGGREGATE(15,6,Y88:AP88/((Y87:AP87>=2)*(Y86:AP86>=1)),1))/Y89,""""))";RPD entre las DBO5 de las diluciones validas = (max-min)/promedio. Criterio <= 30 % (PR-22 5.7).
+PLANT_DBO (OD);B94;entrada;;Diligenciar: observaciones.
+PLANT_DBO (OD);P95;entrada;;Nombre y firma del servidor.
+PLANT_DBO (OD);AH95;entrada;;Nombre y firma del perito par.
+PLANT_DBO (R);H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_DBO (R);V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_DBO (R);C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (R);I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (R);Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (R);AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (R);C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (R);I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (R);Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (R);AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (R);C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (R);I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (R);Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DBO (R);AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DBO (R);S19;entrada;;Diligenciar: temperatura medida (°C).
+PLANT_DBO (R);AF19;entrada;;Diligenciar: temperatura medida (°C).
+PLANT_DBO (R);S20;entrada;;Temperatura corregida (°C) según certificado. PENDIENTE: ecuación de corrección no dada en PR-16.
+PLANT_DBO (R);AF20;entrada;;Temperatura corregida (°C) según certificado. PENDIENTE: ecuación de corrección no dada en PR-16.
+PLANT_DBO (R);D24;entrada;;Diligenciar: número de botella.
+PLANT_DBO (R);G24;entrada;;Diligenciar: identificación del cabezal OxiTop.
+PLANT_DBO (R);N24;formula;"=IF(OR(J24="""",J25="""",J26=""""),"""",IFERROR(AVERAGE(J24,J25,J26),""""))";Promedio de las lecturas del blanco de metodo (B en la formula del PR-16 5.3). PR-16 5.6: BM al menos por triplicado.
+PLANT_DBO (R);AG24;formula;"=IF(OR(Z24=""""),"""",IF(OR(AC24="""",$N$24=""""),"""",IF(Z24=""X"","""",AC24-$N$24)))";"DBO5 del BFL = lectura - promedio BM (practica del laboratorio, OT [retirada]; PR-16 5.3 con C/D = 1, el BFL no se diluye). Si la curva se marca ""X"" la botella se descarta (PR-16 5.7)."
+PLANT_DBO (R);AK24;formula;"=IF(COUNT(AG24:AG27)<3,"""",AVERAGE(AG24:AG27))";"Promedio de los BFL validos (minimo 3, PR-16 5.6). Criterio: dentro de los limites de la carta de control del laboratorio (>= 25 resultados, promedio +- 3 s; PR-16 5.7). Referencia SM 5210 D.6: 260 +- 30 mg/L para la solucion GGA de SM."
+PLANT_DBO (R);AO24;formula;"=IF(AK24="""","""",STDEV(AG24:AG27)/AK24)";"Coeficiente de variacion de los BFL = s/promedio. Criterio <= 3 % (PR-16 5.7; SM 5210 D.7a)."
+PLANT_DBO (R);D25;entrada;;Diligenciar: número de botella.
+PLANT_DBO (R);G25;entrada;;Diligenciar: identificación del cabezal OxiTop.
+PLANT_DBO (R);AG25;formula;"=IF(OR(Z25=""""),"""",IF(OR(AC25="""",$N$24=""""),"""",IF(Z25=""X"","""",AC25-$N$24)))";"DBO5 del BFL = lectura - promedio BM (practica del laboratorio, OT [retirada]; PR-16 5.3 con C/D = 1, el BFL no se diluye). Si la curva se marca ""X"" la botella se descarta (PR-16 5.7)."
+PLANT_DBO (R);D26;entrada;;Diligenciar: número de botella.
+PLANT_DBO (R);G26;entrada;;Diligenciar: identificación del cabezal OxiTop.
+PLANT_DBO (R);AG26;formula;"=IF(OR(Z26=""""),"""",IF(OR(AC26="""",$N$24=""""),"""",IF(Z26=""X"","""",AC26-$N$24)))";"DBO5 del BFL = lectura - promedio BM (practica del laboratorio, OT [retirada]; PR-16 5.3 con C/D = 1, el BFL no se diluye). Si la curva se marca ""X"" la botella se descarta (PR-16 5.7)."
+PLANT_DBO (R);AG27;formula;"=IF(OR(Z27=""""),"""",IF(OR(AC27="""",$N$24=""""),"""",IF(Z27=""X"","""",AC27-$N$24)))";"DBO5 del BFL = lectura - promedio BM (practica del laboratorio, OT [retirada]; PR-16 5.3 con C/D = 1, el BFL no se diluye). Si la curva se marca ""X"" la botella se descarta (PR-16 5.7)."
+PLANT_DBO (R);R32;entrada;;Diligenciar: número de OT.
+PLANT_DBO (R);AH32;entrada;;Diligenciar: hora de inicio del análisis.
+PLANT_DBO (R);J36;entrada;;Diligenciar: pH inicial.
+PLANT_DBO (R);M36;entrada;;Diligenciar: pH final.
+PLANT_DBO (R);V36;entrada;;"Dilucion como la escribe el laboratorio: ""alicuota/volumen final"", p.ej. ""80/1000"" (factor 1000/80 = 12,5). Tambien acepta el factor numerico."
+PLANT_DBO (R);AH36;formula;"=IF(OR(AC36=""""),"""",IF(OR(AE36="""",$N$24="""",$V$36=""""),"""",IF(AC36=""X"","""",IFERROR((AE36-$N$24)*IF(ISNUMBER($V$36),IF($V$36<1,1/$V$36,$V$36),IF(ISERROR(FIND(""/"",$V$36)),1,VALUE(MID($V$36,FIND(""/"",$V$36)+1,20))/VALUE(LEFT($V$36,FIND(""/"",$V$36)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);AK36;formula;"=IF(COUNT(AH36:AH39)=0,"""",AVERAGE(AH36:AH39))";PR-16 5.4: promedio de la DBO5 de las diferentes diluciones y replicas validas. Se reporta sin decimales.
+PLANT_DBO (R);AN36;formula;"=IFERROR(IF(OR(AK36="""",$AH$48=""""),"""",ROUND(2*$AH$48*AK36,1-INT(LOG10(2*$AH$48*AK36)))),"""")";Incertidumbre expandida U = 2 x u_rel x promedio (k=2, GUM 6.2), redondeada a 2 cifras significativas (PR-16 5.4). u_rel en AH48.
+PLANT_DBO (R);AQ36;formula;"=IF(AK36="""","""",IF(AND(COUNT(AH36:AH37)>0,COUNT(AH38:AH39)>0),ABS(AVERAGE(AH36:AH37)-AVERAGE(AH38:AH39))/AK36,IF(COUNT(AH36:AH37)=2,ABS(AH36-AH37)/AK36,"""")))";RPD = |promedio dilucion 1 - promedio dilucion 2| / promedio (practica del laboratorio, OT [retirada], con valor absoluto). Si solo hay una dilucion: RPD entre sus duplicados (SM 1020 B.12f). Criterio <= 30 % (PR-16 5.7).
+PLANT_DBO (R);AH37;formula;"=IF(OR(AC37=""""),"""",IF(OR(AE37="""",$N$24="""",$V$36=""""),"""",IF(AC37=""X"","""",IFERROR((AE37-$N$24)*IF(ISNUMBER($V$36),IF($V$36<1,1/$V$36,$V$36),IF(ISERROR(FIND(""/"",$V$36)),1,VALUE(MID($V$36,FIND(""/"",$V$36)+1,20))/VALUE(LEFT($V$36,FIND(""/"",$V$36)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);V38;entrada;;"Dilucion como la escribe el laboratorio: ""alicuota/volumen final"", p.ej. ""80/1000"" (factor 1000/80 = 12,5). Tambien acepta el factor numerico."
+PLANT_DBO (R);AH38;formula;"=IF(OR(AC38=""""),"""",IF(OR(AE38="""",$N$24="""",$V$38=""""),"""",IF(AC38=""X"","""",IFERROR((AE38-$N$24)*IF(ISNUMBER($V$38),IF($V$38<1,1/$V$38,$V$38),IF(ISERROR(FIND(""/"",$V$38)),1,VALUE(MID($V$38,FIND(""/"",$V$38)+1,20))/VALUE(LEFT($V$38,FIND(""/"",$V$38)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);AH39;formula;"=IF(OR(AC39=""""),"""",IF(OR(AE39="""",$N$24="""",$V$38=""""),"""",IF(AC39=""X"","""",IFERROR((AE39-$N$24)*IF(ISNUMBER($V$38),IF($V$38<1,1/$V$38,$V$38),IF(ISERROR(FIND(""/"",$V$38)),1,VALUE(MID($V$38,FIND(""/"",$V$38)+1,20))/VALUE(LEFT($V$38,FIND(""/"",$V$38)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);J40;entrada;;Diligenciar: pH inicial.
+PLANT_DBO (R);M40;entrada;;Diligenciar: pH final.
+PLANT_DBO (R);V40;entrada;;"Dilucion como la escribe el laboratorio: ""alicuota/volumen final"", p.ej. ""80/1000"" (factor 1000/80 = 12,5). Tambien acepta el factor numerico."
+PLANT_DBO (R);AH40;formula;"=IF(OR(AC40=""""),"""",IF(OR(AE40="""",$N$24="""",$V$40=""""),"""",IF(AC40=""X"","""",IFERROR((AE40-$N$24)*IF(ISNUMBER($V$40),IF($V$40<1,1/$V$40,$V$40),IF(ISERROR(FIND(""/"",$V$40)),1,VALUE(MID($V$40,FIND(""/"",$V$40)+1,20))/VALUE(LEFT($V$40,FIND(""/"",$V$40)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);AK40;formula;"=IF(COUNT(AH40:AH43)=0,"""",AVERAGE(AH40:AH43))";PR-16 5.4: promedio de la DBO5 de las diferentes diluciones y replicas validas. Se reporta sin decimales.
+PLANT_DBO (R);AN40;formula;"=IFERROR(IF(OR(AK40="""",$AH$48=""""),"""",ROUND(2*$AH$48*AK40,1-INT(LOG10(2*$AH$48*AK40)))),"""")";Incertidumbre expandida U = 2 x u_rel x promedio (k=2, GUM 6.2), redondeada a 2 cifras significativas (PR-16 5.4). u_rel en AH48.
+PLANT_DBO (R);AQ40;formula;"=IF(AK40="""","""",IF(AND(COUNT(AH40:AH41)>0,COUNT(AH42:AH43)>0),ABS(AVERAGE(AH40:AH41)-AVERAGE(AH42:AH43))/AK40,IF(COUNT(AH40:AH41)=2,ABS(AH40-AH41)/AK40,"""")))";RPD = |promedio dilucion 1 - promedio dilucion 2| / promedio (practica del laboratorio, OT [retirada], con valor absoluto). Si solo hay una dilucion: RPD entre sus duplicados (SM 1020 B.12f). Criterio <= 30 % (PR-16 5.7).
+PLANT_DBO (R);AH41;formula;"=IF(OR(AC41=""""),"""",IF(OR(AE41="""",$N$24="""",$V$40=""""),"""",IF(AC41=""X"","""",IFERROR((AE41-$N$24)*IF(ISNUMBER($V$40),IF($V$40<1,1/$V$40,$V$40),IF(ISERROR(FIND(""/"",$V$40)),1,VALUE(MID($V$40,FIND(""/"",$V$40)+1,20))/VALUE(LEFT($V$40,FIND(""/"",$V$40)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);V42;entrada;;"Dilucion como la escribe el laboratorio: ""alicuota/volumen final"", p.ej. ""80/1000"" (factor 1000/80 = 12,5). Tambien acepta el factor numerico."
+PLANT_DBO (R);AH42;formula;"=IF(OR(AC42=""""),"""",IF(OR(AE42="""",$N$24="""",$V$42=""""),"""",IF(AC42=""X"","""",IFERROR((AE42-$N$24)*IF(ISNUMBER($V$42),IF($V$42<1,1/$V$42,$V$42),IF(ISERROR(FIND(""/"",$V$42)),1,VALUE(MID($V$42,FIND(""/"",$V$42)+1,20))/VALUE(LEFT($V$42,FIND(""/"",$V$42)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);AH43;formula;"=IF(OR(AC43=""""),"""",IF(OR(AE43="""",$N$24="""",$V$42=""""),"""",IF(AC43=""X"","""",IFERROR((AE43-$N$24)*IF(ISNUMBER($V$42),IF($V$42<1,1/$V$42,$V$42),IF(ISERROR(FIND(""/"",$V$42)),1,VALUE(MID($V$42,FIND(""/"",$V$42)+1,20))/VALUE(LEFT($V$42,FIND(""/"",$V$42)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);J44;entrada;;Diligenciar: pH inicial.
+PLANT_DBO (R);M44;entrada;;Diligenciar: pH final.
+PLANT_DBO (R);V44;entrada;;"Dilucion como la escribe el laboratorio: ""alicuota/volumen final"", p.ej. ""80/1000"" (factor 1000/80 = 12,5). Tambien acepta el factor numerico."
+PLANT_DBO (R);AH44;formula;"=IF(OR(AC44=""""),"""",IF(OR(AE44="""",$N$24="""",$V$44=""""),"""",IF(AC44=""X"","""",IFERROR((AE44-$N$24)*IF(ISNUMBER($V$44),IF($V$44<1,1/$V$44,$V$44),IF(ISERROR(FIND(""/"",$V$44)),1,VALUE(MID($V$44,FIND(""/"",$V$44)+1,20))/VALUE(LEFT($V$44,FIND(""/"",$V$44)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);AK44;formula;"=IF(COUNT(AH44:AH47)=0,"""",AVERAGE(AH44:AH47))";PR-16 5.4: promedio de la DBO5 de las diferentes diluciones y replicas validas. Se reporta sin decimales.
+PLANT_DBO (R);AN44;formula;"=IFERROR(IF(OR(AK44="""",$AH$48=""""),"""",ROUND(2*$AH$48*AK44,1-INT(LOG10(2*$AH$48*AK44)))),"""")";Incertidumbre expandida U = 2 x u_rel x promedio (k=2, GUM 6.2), redondeada a 2 cifras significativas (PR-16 5.4). u_rel en AH48.
+PLANT_DBO (R);AQ44;formula;"=IF(AK44="""","""",IF(AND(COUNT(AH44:AH45)>0,COUNT(AH46:AH47)>0),ABS(AVERAGE(AH44:AH45)-AVERAGE(AH46:AH47))/AK44,IF(COUNT(AH44:AH45)=2,ABS(AH44-AH45)/AK44,"""")))";RPD = |promedio dilucion 1 - promedio dilucion 2| / promedio (practica del laboratorio, OT [retirada], con valor absoluto). Si solo hay una dilucion: RPD entre sus duplicados (SM 1020 B.12f). Criterio <= 30 % (PR-16 5.7).
+PLANT_DBO (R);AH45;formula;"=IF(OR(AC45=""""),"""",IF(OR(AE45="""",$N$24="""",$V$44=""""),"""",IF(AC45=""X"","""",IFERROR((AE45-$N$24)*IF(ISNUMBER($V$44),IF($V$44<1,1/$V$44,$V$44),IF(ISERROR(FIND(""/"",$V$44)),1,VALUE(MID($V$44,FIND(""/"",$V$44)+1,20))/VALUE(LEFT($V$44,FIND(""/"",$V$44)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);V46;entrada;;"Dilucion como la escribe el laboratorio: ""alicuota/volumen final"", p.ej. ""80/1000"" (factor 1000/80 = 12,5). Tambien acepta el factor numerico."
+PLANT_DBO (R);AH46;formula;"=IF(OR(AC46=""""),"""",IF(OR(AE46="""",$N$24="""",$V$46=""""),"""",IF(AC46=""X"","""",IFERROR((AE46-$N$24)*IF(ISNUMBER($V$46),IF($V$46<1,1/$V$46,$V$46),IF(ISERROR(FIND(""/"",$V$46)),1,VALUE(MID($V$46,FIND(""/"",$V$46)+1,20))/VALUE(LEFT($V$46,FIND(""/"",$V$46)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);AH47;formula;"=IF(OR(AC47=""""),"""",IF(OR(AE47="""",$N$24="""",$V$46=""""),"""",IF(AC47=""X"","""",IFERROR((AE47-$N$24)*IF(ISNUMBER($V$46),IF($V$46<1,1/$V$46,$V$46),IF(ISERROR(FIND(""/"",$V$46)),1,VALUE(MID($V$46,FIND(""/"",$V$46)+1,20))/VALUE(LEFT($V$46,FIND(""/"",$V$46)-1)))),""""))))";"PR-16 5.3: DBO5 = (A - B) x C/D. A = lectura del cabezal, B = promedio BM, C/D = volumen final / alicuota (dilucion escrita ""80/1000"" -> 1000/80). Equivale a SM 5210 D.5 con control de cepa. Botella con curva ""X"" se descarta (PR-16 5.7)."
+PLANT_DBO (R);AH48;entrada;;Incertidumbre estandar relativa del metodo (k=1). 3,033 % tomado de la practica del laboratorio (OT [retirada]). PENDIENTE: confirmar con el estudio de validacion vigente.
+PLANT_DBO (R);B51;entrada;;Diligenciar: observaciones.
+PLANT_DBO (R);P52;entrada;;Nombre y firma del servidor.
+PLANT_DBO (R);AH52;entrada;;Nombre y firma del perito par.
+PLANT_DQO;H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_DQO;V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_DQO;C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO;I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO;Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO;AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO;C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO;I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO;Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO;AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO;C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO;I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO;Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO;AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO;C19;rotulo;;Este laboratorio NO realiza el metodo por titulacion con FAS (sin presencia/necesidad en las muestras que reciben) -- se eliminaron esas columnas. Solo se usa el metodo espectrofotometrico (por curva de calibracion). Confirmado por el usuario.
+PLANT_DQO;C22;entrada;;Entrada manual: Intercepto (C22) / Pendiente (C24) de la curva de calibracion vigente.
+PLANT_DQO;AB22;formula;"=IFERROR(AVERAGE(W22:W24),"""")";Promedio absorbancia BM (triplicado), PR-11 Anexo1.
+PLANT_DQO;C24;entrada;;Entrada manual: Intercepto (C22) / Pendiente (C24) de la curva de calibracion vigente.
+PLANT_DQO;N28;formula;"=IF(OR(I28="""",$C$22="""",$C$24=""""),"""",IFERROR(((I28-$AB$22)-$C$22)/$C$24,""""))";PR-11 §5.3: DQO por curva=((Absorbancia-BM)-Intercepto)/Pendiente. BFL.
+PLANT_DQO;S28;formula;"=IF(OR(C28=""""),"""",IFERROR(N28/C28,""""))";% Recuperacion BFL = valor encontrado / valor verdadero x 100 (SM 23a ed. 1020 B.12c). Criterio del formato: 80-120 %.
+PLANT_DQO;W28;formula;"=IFERROR(AVERAGE(S28,S29),"""")";Promedio recuperacion BFL (curva).
+PLANT_DQO;N29;formula;"=IF(OR(I29="""",$C$22="""",$C$24=""""),"""",IFERROR(((I29-$AB$22)-$C$22)/$C$24,""""))";PR-11 §5.3: DQO por curva=((Absorbancia-BM)-Intercepto)/Pendiente. BFL.
+PLANT_DQO;S29;formula;"=IF(OR(C29=""""),"""",IFERROR(N29/C29,""""))";% Recuperacion BFL = valor encontrado / valor verdadero x 100 (SM 23a ed. 1020 B.12c). Criterio del formato: 80-120 %.
+PLANT_DQO;P34;entrada;;Diligenciar: numero de OT.
+PLANT_DQO;AF34;entrada;;Diligenciar: hora de inicio.
+PLANT_DQO;K37;entrada;;"Dilucion: escribir como en el laboratorio, p.ej. ""1/2"" (1 mL llevado a 2 mL -> factor 2), un factor numerico (2) o ""N.A."" si no se diluyo (factor 1)."
+PLANT_DQO;S37;formula;"=IF(OR(O37="""",$AB$22="""",$C$22="""",$C$24=""""),"""",IFERROR(((O37-$AB$22)-$C$22)/$C$24*IF(ISNUMBER($K$37),IF($K$37<1,1/$K$37,$K$37),IF(ISERROR(FIND(""/"",$K$37)),1,VALUE(MID($K$37,FIND(""/"",$K$37)+1,20))/VALUE(LEFT($K$37,FIND(""/"",$K$37)-1)))),""""))";"PR-11 Sec.5.3 / SM 5220 D.4b: DQO = ((Abs - BM) - intercepto)/pendiente x dilucion. Se marca en rojo si la concentracion leida (antes de dilucion) queda fuera del rango de la curva 150-1000 mg/L (SM 1020 B.11b: el rango de calibracion debe abarcar las muestras; diluir o reportar como < LCM)."
+PLANT_DQO;AH37;formula;"=IF(OR(S37="""",S38=""""),"""",IF(MIN(S37,S38)/(IF(ISNUMBER($K$37),IF($K$37<1,1/$K$37,$K$37),IF(ISERROR(FIND(""/"",$K$37)),1,VALUE(MID($K$37,FIND(""/"",$K$37)+1,20))/VALUE(LEFT($K$37,FIND(""/"",$K$37)-1)))))<150,""< LCM"",AVERAGE(S37,S38)))";"Promedio de duplicados (SM 5220 D.5). Si alguna lectura (antes de dilucion) queda por debajo del patron mas bajo de la curva (LCM = 150 mg/L, PR-11) se reporta ""< LCM"", como en la practica del laboratorio (OT [retirada])."
+PLANT_DQO;AL37;formula;"=IF(AH37="""","""",IF(AH37=""< LCM"",""N.A."",IF($AL$43="""","""",2*$AL$43*AH37)))";"Incertidumbre expandida U = 2 x u_rel x resultado (k=2, GUM 6.2; SM 1030 B). u_rel en AL43. ""N.A."" si el resultado es < LCM."
+PLANT_DQO;AP37;formula;"=IF(AH37="""","""",IF(AH37=""< LCM"",""N.A."",ABS(S37-S38)/AH37))";"RPD = |muestra - duplicado| / promedio x 100 (SM 23a ed. 1020 B.12f). Criterio del formato: <= 20 %. Nota: SM 5220 D.5 recomienda que los duplicados no difieran mas de +-5 % de su promedio (equivale a RPD <= 10 %) para DQO alta; confirmar criterio con el laboratorio."
+PLANT_DQO;S38;formula;"=IF(OR(O38="""",$AB$22="""",$C$22="""",$C$24=""""),"""",IFERROR(((O38-$AB$22)-$C$22)/$C$24*IF(ISNUMBER($K$37),IF($K$37<1,1/$K$37,$K$37),IF(ISERROR(FIND(""/"",$K$37)),1,VALUE(MID($K$37,FIND(""/"",$K$37)+1,20))/VALUE(LEFT($K$37,FIND(""/"",$K$37)-1)))),""""))";"PR-11 Sec.5.3 / SM 5220 D.4b: DQO = ((Abs - BM) - intercepto)/pendiente x dilucion. Se marca en rojo si la concentracion leida (antes de dilucion) queda fuera del rango de la curva 150-1000 mg/L (SM 1020 B.11b: el rango de calibracion debe abarcar las muestras; diluir o reportar como < LCM)."
+PLANT_DQO;K39;entrada;;"Dilucion: escribir como en el laboratorio, p.ej. ""1/2"" (1 mL llevado a 2 mL -> factor 2), un factor numerico (2) o ""N.A."" si no se diluyo (factor 1)."
+PLANT_DQO;S39;formula;"=IF(OR(O39="""",$AB$22="""",$C$22="""",$C$24=""""),"""",IFERROR(((O39-$AB$22)-$C$22)/$C$24*IF(ISNUMBER($K$39),IF($K$39<1,1/$K$39,$K$39),IF(ISERROR(FIND(""/"",$K$39)),1,VALUE(MID($K$39,FIND(""/"",$K$39)+1,20))/VALUE(LEFT($K$39,FIND(""/"",$K$39)-1)))),""""))";"PR-11 Sec.5.3 / SM 5220 D.4b: DQO = ((Abs - BM) - intercepto)/pendiente x dilucion. Se marca en rojo si la concentracion leida (antes de dilucion) queda fuera del rango de la curva 150-1000 mg/L (SM 1020 B.11b: el rango de calibracion debe abarcar las muestras; diluir o reportar como < LCM)."
+PLANT_DQO;AH39;formula;"=IF(OR(S39="""",S40=""""),"""",IF(MIN(S39,S40)/(IF(ISNUMBER($K$39),IF($K$39<1,1/$K$39,$K$39),IF(ISERROR(FIND(""/"",$K$39)),1,VALUE(MID($K$39,FIND(""/"",$K$39)+1,20))/VALUE(LEFT($K$39,FIND(""/"",$K$39)-1)))))<150,""< LCM"",AVERAGE(S39,S40)))";"Promedio de duplicados (SM 5220 D.5). Si alguna lectura (antes de dilucion) queda por debajo del patron mas bajo de la curva (LCM = 150 mg/L, PR-11) se reporta ""< LCM"", como en la practica del laboratorio (OT [retirada])."
+PLANT_DQO;AL39;formula;"=IF(AH39="""","""",IF(AH39=""< LCM"",""N.A."",IF($AL$43="""","""",2*$AL$43*AH39)))";"Incertidumbre expandida U = 2 x u_rel x resultado (k=2, GUM 6.2; SM 1030 B). u_rel en AL43. ""N.A."" si el resultado es < LCM."
+PLANT_DQO;AP39;formula;"=IF(AH39="""","""",IF(AH39=""< LCM"",""N.A."",ABS(S39-S40)/AH39))";"RPD = |muestra - duplicado| / promedio x 100 (SM 23a ed. 1020 B.12f). Criterio del formato: <= 20 %. Nota: SM 5220 D.5 recomienda que los duplicados no difieran mas de +-5 % de su promedio (equivale a RPD <= 10 %) para DQO alta; confirmar criterio con el laboratorio."
+PLANT_DQO;S40;formula;"=IF(OR(O40="""",$AB$22="""",$C$22="""",$C$24=""""),"""",IFERROR(((O40-$AB$22)-$C$22)/$C$24*IF(ISNUMBER($K$39),IF($K$39<1,1/$K$39,$K$39),IF(ISERROR(FIND(""/"",$K$39)),1,VALUE(MID($K$39,FIND(""/"",$K$39)+1,20))/VALUE(LEFT($K$39,FIND(""/"",$K$39)-1)))),""""))";"PR-11 Sec.5.3 / SM 5220 D.4b: DQO = ((Abs - BM) - intercepto)/pendiente x dilucion. Se marca en rojo si la concentracion leida (antes de dilucion) queda fuera del rango de la curva 150-1000 mg/L (SM 1020 B.11b: el rango de calibracion debe abarcar las muestras; diluir o reportar como < LCM)."
+PLANT_DQO;K41;entrada;;"Dilucion: escribir como en el laboratorio, p.ej. ""1/2"" (1 mL llevado a 2 mL -> factor 2), un factor numerico (2) o ""N.A."" si no se diluyo (factor 1)."
+PLANT_DQO;S41;formula;"=IF(OR(O41="""",$AB$22="""",$C$22="""",$C$24=""""),"""",IFERROR(((O41-$AB$22)-$C$22)/$C$24*IF(ISNUMBER($K$41),IF($K$41<1,1/$K$41,$K$41),IF(ISERROR(FIND(""/"",$K$41)),1,VALUE(MID($K$41,FIND(""/"",$K$41)+1,20))/VALUE(LEFT($K$41,FIND(""/"",$K$41)-1)))),""""))";"PR-11 Sec.5.3 / SM 5220 D.4b: DQO = ((Abs - BM) - intercepto)/pendiente x dilucion. Se marca en rojo si la concentracion leida (antes de dilucion) queda fuera del rango de la curva 150-1000 mg/L (SM 1020 B.11b: el rango de calibracion debe abarcar las muestras; diluir o reportar como < LCM)."
+PLANT_DQO;AH41;formula;"=IF(OR(S41="""",S42=""""),"""",IF(MIN(S41,S42)/(IF(ISNUMBER($K$41),IF($K$41<1,1/$K$41,$K$41),IF(ISERROR(FIND(""/"",$K$41)),1,VALUE(MID($K$41,FIND(""/"",$K$41)+1,20))/VALUE(LEFT($K$41,FIND(""/"",$K$41)-1)))))<150,""< LCM"",AVERAGE(S41,S42)))";"Promedio de duplicados (SM 5220 D.5). Si alguna lectura (antes de dilucion) queda por debajo del patron mas bajo de la curva (LCM = 150 mg/L, PR-11) se reporta ""< LCM"", como en la practica del laboratorio (OT [retirada])."
+PLANT_DQO;AL41;formula;"=IF(AH41="""","""",IF(AH41=""< LCM"",""N.A."",IF($AL$43="""","""",2*$AL$43*AH41)))";"Incertidumbre expandida U = 2 x u_rel x resultado (k=2, GUM 6.2; SM 1030 B). u_rel en AL43. ""N.A."" si el resultado es < LCM."
+PLANT_DQO;AP41;formula;"=IF(AH41="""","""",IF(AH41=""< LCM"",""N.A."",ABS(S41-S42)/AH41))";"RPD = |muestra - duplicado| / promedio x 100 (SM 23a ed. 1020 B.12f). Criterio del formato: <= 20 %. Nota: SM 5220 D.5 recomienda que los duplicados no difieran mas de +-5 % de su promedio (equivale a RPD <= 10 %) para DQO alta; confirmar criterio con el laboratorio."
+PLANT_DQO;S42;formula;"=IF(OR(O42="""",$AB$22="""",$C$22="""",$C$24=""""),"""",IFERROR(((O42-$AB$22)-$C$22)/$C$24*IF(ISNUMBER($K$41),IF($K$41<1,1/$K$41,$K$41),IF(ISERROR(FIND(""/"",$K$41)),1,VALUE(MID($K$41,FIND(""/"",$K$41)+1,20))/VALUE(LEFT($K$41,FIND(""/"",$K$41)-1)))),""""))";"PR-11 Sec.5.3 / SM 5220 D.4b: DQO = ((Abs - BM) - intercepto)/pendiente x dilucion. Se marca en rojo si la concentracion leida (antes de dilucion) queda fuera del rango de la curva 150-1000 mg/L (SM 1020 B.11b: el rango de calibracion debe abarcar las muestras; diluir o reportar como < LCM)."
+PLANT_DQO;AL43;entrada;;Incertidumbre estandar relativa del metodo (k=1). Valor 5,925 % tomado de la practica del laboratorio (hoja DQO OT [retirada]). PENDIENTE: confirmar con el estudio de validacion vigente. U = 2 x u_rel x resultado (GUM 6.2, k=2).
+PLANT_DQO;B46;entrada;;Diligenciar: observaciones.
+PLANT_DQO;P47;entrada;;Nombre y firma del servidor.
+PLANT_DQO;AH47;entrada;;Nombre y firma del perito par.
+PLANT_DQO CC;H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_DQO CC;V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_DQO CC;C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO CC;I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO CC;Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO CC;AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO CC;C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO CC;I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO CC;Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO CC;AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO CC;C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO CC;I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO CC;Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_DQO CC;AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_DQO CC;T20;formula;"=IFERROR(PEARSON(AW30:AW35,AV30:AV35),"""")";Coeficiente de correlacion r (X = conc. corregidas, Y = absorbancias corregidas promedio). Criterio: r >= 0,995 cuando el metodo no fija otro (SM 23a ed., 1020 B.11b). PR-11 Anexo 1 exige 'verificar la linealidad'.
+PLANT_DQO CC;AN20;entrada;;"Diligenciar: masa de biftalato de potasio pesada, en mg (PR-11, Reactivos: 8,502 g/L = 10.000 mg/L DQO; p.ej. 850,2 mg en 100 mL o 4251 mg en 500 mL)."
+PLANT_DQO CC;K21;formula;"=IFERROR(INTERCEPT(AW30:AW35,AV30:AV35),"""")";"PR-11 Anexo1: Intercepto (b), regresion lineal. CORREGIDO: la sintaxis original con rango-union entre parentesis dobles fallaba en LibreOffice (#VALUE!); se reemplazo por una tabla auxiliar contigua (AV30:AW35) que referencia los mismos 6 puntos."
+PLANT_DQO CC;T21;formula;"=IF(K21="""","""",IF(AND(K21>=-0.01982,K21<=0.02022),""CUMPLE"",""NO CUMPLE""))";Verifica el intercepto contra el intervalo de aceptacion del formato (E21: -1,982x10-2 a 2,022x10-2).
+PLANT_DQO CC;AB21;formula;"=IFERROR(AVERAGE(V21:V23),"""")";Promedio absorbancia BM (triplicado), PR-11 Anexo1.
+PLANT_DQO CC;AN21;entrada;;Diligenciar: volumen del balón aforado usado para la solución madre, en mL.
+PLANT_DQO CC;AN22;rotulo;;Factor 1,176 mg O2 por mg de biftalato: PR-11 Reactivos y SM 23a ed. 5220 B.3g (DQO teorica del KHP).
+PLANT_DQO CC;K23;formula;"=IFERROR(SLOPE(AW30:AW35,AV30:AV35),"""")";PR-11 Anexo1: Pendiente (m). Ver nota de correccion en K21.
+PLANT_DQO CC;T23;formula;"=IF(K23="""","""",IF(AND(K23>=0.0004689,K23<=0.0005315),""CUMPLE"",""NO CUMPLE""))";Verifica la pendiente contra el intervalo de aceptacion del formato (E23: 4,689x10-4 a 5,315x10-4).
+PLANT_DQO CC;AN23;formula;"=IF(OR(AN20="""",AN21=""""),"""",IFERROR(AN20*AN22*1000/AN21,""""))";"PR-11 Reactivos: DQO madre (mg/L) = masa (mg) x 1,176 x 1000 / volumen balon (mL). Debe dar aprox. 10.000 mg/L; si da ~100.000 revise unidades de la masa (mg vs decimas de mg)."
+PLANT_DQO CC;G30;entrada;;Concentracion teorica del nivel (mg/L), dato de preparacion del patron.
+PLANT_DQO CC;M30;formula;"=IF(OR(G30=""""),"""",IFERROR(G30*$AN$23/10000,""""))";PR-11 Reactivos + Anexo 1: Conc. corregida = Conc. teorica x DQO madre corregida / 10.000. SM 5220 B.3g: KHP 1,176 mg O2/mg.
+PLANT_DQO CC;Y30;formula;"=IF(OR(S30=""""),"""",IFERROR(S30-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;AE30;formula;"=IFERROR(AVERAGE(Y30:Y32),"""")";Promedio absorbancia corregida del nivel.
+PLANT_DQO CC;AK30;formula;"=IFERROR((MAX(Y30:Y32)-MIN(Y30:Y32))/AE30,"""")";"RPD del triplicado = (max-min)/promedio (convencion de la hoja de curva del laboratorio). SM 1020 B.12f define RPD solo para 2 resultados; para >2 replicas SM 1020 B.1 usa %RSD. Criterio: el que fije el laboratorio (PR-11 5.7 / P-02)."
+PLANT_DQO CC;AO30;formula;"=IF(OR(AE30="""",M30="""",$K$21="""",$K$23=""""),"""",((AE30-$K$21)/$K$23-M30)/M30)";"Concentracion recalculada con la curva vs concentracion corregida del patron. SM 23a ed. 1020 B.11b: recalcular cada punto de calibracion; SM 5220 D.4c: rehacer la curva si los patrones difieren mas de +-5 % de la curva."
+PLANT_DQO CC;AV30;formula;"=IFERROR(M30,"""")";Celda auxiliar: concentracion corregida del nivel 1 (=M30), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;AW30;formula;"=IFERROR(AE30,"""")";Celda auxiliar: promedio de absorbancia corregida del nivel 1 (=AE30), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;Y31;formula;"=IF(OR(S31=""""),"""",IFERROR(S31-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;AV31;formula;"=IFERROR(M33,"""")";Celda auxiliar: concentracion corregida del nivel 2 (=M33), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;AW31;formula;"=IFERROR(AE33,"""")";Celda auxiliar: promedio de absorbancia corregida del nivel 2 (=AE33), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;Y32;formula;"=IF(OR(S32=""""),"""",IFERROR(S32-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;AV32;formula;"=IFERROR(M36,"""")";Celda auxiliar: concentracion corregida del nivel 3 (=M36), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;AW32;formula;"=IFERROR(AE36,"""")";Celda auxiliar: promedio de absorbancia corregida del nivel 3 (=AE36), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;G33;entrada;;Concentracion teorica del nivel (mg/L), dato de preparacion del patron.
+PLANT_DQO CC;M33;formula;"=IF(OR(G33=""""),"""",IFERROR(G33*$AN$23/10000,""""))";PR-11 Reactivos + Anexo 1: cada patron se prepara diluyendo la madre nominal de 10.000 mg/L (15/20/40/60/80/100 mL a 1 L), por lo tanto Conc. corregida = Conc. teorica x DQO madre corregida / 10.000. Anexo 1 exige usar estas concentraciones corregidas como valores X de la curva.
+PLANT_DQO CC;Y33;formula;"=IF(OR(S33=""""),"""",IFERROR(S33-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;AE33;formula;"=IFERROR(AVERAGE(Y33:Y35),"""")";Promedio absorbancia corregida del nivel.
+PLANT_DQO CC;AK33;formula;"=IFERROR((MAX(Y33:Y35)-MIN(Y33:Y35))/AE33,"""")";"RPD del triplicado = (max-min)/promedio (convencion de la hoja de curva del laboratorio). SM 1020 B.12f define RPD solo para 2 resultados; para >2 replicas SM 1020 B.1 usa %RSD. Criterio: el que fije el laboratorio (PR-11 5.7 / P-02)."
+PLANT_DQO CC;AO33;formula;"=IF(OR(AE33="""",M33="""",$K$21="""",$K$23=""""),"""",((AE33-$K$21)/$K$23-M33)/M33)";"Concentracion recalculada con la curva vs concentracion corregida del patron. SM 23a ed. 1020 B.11b: recalcular cada punto de calibracion; SM 5220 D.4c: rehacer la curva si los patrones difieren mas de +-5 % de la curva."
+PLANT_DQO CC;AV33;formula;"=IFERROR(M39,"""")";Celda auxiliar: concentracion corregida del nivel 4 (=M39), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;AW33;formula;"=IFERROR(AE39,"""")";Celda auxiliar: promedio de absorbancia corregida del nivel 4 (=AE39), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;Y34;formula;"=IF(OR(S34=""""),"""",IFERROR(S34-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;AV34;formula;"=IFERROR(M42,"""")";Celda auxiliar: concentracion corregida del nivel 5 (=M42), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;AW34;formula;"=IFERROR(AE42,"""")";Celda auxiliar: promedio de absorbancia corregida del nivel 5 (=AE42), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;Y35;formula;"=IF(OR(S35=""""),"""",IFERROR(S35-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;AV35;formula;"=IFERROR(M45,"""")";Celda auxiliar: concentracion corregida del nivel 6 (=M45), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;AW35;formula;"=IFERROR(AE45,"""")";Celda auxiliar: promedio de absorbancia corregida del nivel 6 (=AE45), usada para que INTERCEPT/SLOPE lean un rango contiguo. Ver comentario en K21.
+PLANT_DQO CC;G36;entrada;;Concentracion teorica del nivel (mg/L), dato de preparacion del patron.
+PLANT_DQO CC;M36;formula;"=IF(OR(G36=""""),"""",IFERROR(G36*$AN$23/10000,""""))";PR-11 Reactivos + Anexo 1: cada patron se prepara diluyendo la madre nominal de 10.000 mg/L (15/20/40/60/80/100 mL a 1 L), por lo tanto Conc. corregida = Conc. teorica x DQO madre corregida / 10.000. Anexo 1 exige usar estas concentraciones corregidas como valores X de la curva.
+PLANT_DQO CC;Y36;formula;"=IF(OR(S36=""""),"""",IFERROR(S36-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;AE36;formula;"=IFERROR(AVERAGE(Y36:Y38),"""")";Promedio absorbancia corregida del nivel.
+PLANT_DQO CC;AK36;formula;"=IFERROR((MAX(Y36:Y38)-MIN(Y36:Y38))/AE36,"""")";"RPD del triplicado = (max-min)/promedio (convencion de la hoja de curva del laboratorio). SM 1020 B.12f define RPD solo para 2 resultados; para >2 replicas SM 1020 B.1 usa %RSD. Criterio: el que fije el laboratorio (PR-11 5.7 / P-02)."
+PLANT_DQO CC;AO36;formula;"=IF(OR(AE36="""",M36="""",$K$21="""",$K$23=""""),"""",((AE36-$K$21)/$K$23-M36)/M36)";"Concentracion recalculada con la curva vs concentracion corregida del patron. SM 23a ed. 1020 B.11b: recalcular cada punto de calibracion; SM 5220 D.4c: rehacer la curva si los patrones difieren mas de +-5 % de la curva."
+PLANT_DQO CC;Y37;formula;"=IF(OR(S37=""""),"""",IFERROR(S37-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;Y38;formula;"=IF(OR(S38=""""),"""",IFERROR(S38-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;G39;entrada;;Concentracion teorica del nivel (mg/L), dato de preparacion del patron.
+PLANT_DQO CC;M39;formula;"=IF(OR(G39=""""),"""",IFERROR(G39*$AN$23/10000,""""))";PR-11 Reactivos + Anexo 1: cada patron se prepara diluyendo la madre nominal de 10.000 mg/L (15/20/40/60/80/100 mL a 1 L), por lo tanto Conc. corregida = Conc. teorica x DQO madre corregida / 10.000. Anexo 1 exige usar estas concentraciones corregidas como valores X de la curva.
+PLANT_DQO CC;Y39;formula;"=IF(OR(S39=""""),"""",IFERROR(S39-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;AE39;formula;"=IFERROR(AVERAGE(Y39:Y41),"""")";Promedio absorbancia corregida del nivel.
+PLANT_DQO CC;AK39;formula;"=IFERROR((MAX(Y39:Y41)-MIN(Y39:Y41))/AE39,"""")";"RPD del triplicado = (max-min)/promedio (convencion de la hoja de curva del laboratorio). SM 1020 B.12f define RPD solo para 2 resultados; para >2 replicas SM 1020 B.1 usa %RSD. Criterio: el que fije el laboratorio (PR-11 5.7 / P-02)."
+PLANT_DQO CC;AO39;formula;"=IF(OR(AE39="""",M39="""",$K$21="""",$K$23=""""),"""",((AE39-$K$21)/$K$23-M39)/M39)";"Concentracion recalculada con la curva vs concentracion corregida del patron. SM 23a ed. 1020 B.11b: recalcular cada punto de calibracion; SM 5220 D.4c: rehacer la curva si los patrones difieren mas de +-5 % de la curva."
+PLANT_DQO CC;Y40;formula;"=IF(OR(S40=""""),"""",IFERROR(S40-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;Y41;formula;"=IF(OR(S41=""""),"""",IFERROR(S41-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;G42;entrada;;Concentracion teorica del nivel (mg/L), dato de preparacion del patron.
+PLANT_DQO CC;M42;formula;"=IF(OR(G42=""""),"""",IFERROR(G42*$AN$23/10000,""""))";PR-11 Reactivos + Anexo 1: cada patron se prepara diluyendo la madre nominal de 10.000 mg/L (15/20/40/60/80/100 mL a 1 L), por lo tanto Conc. corregida = Conc. teorica x DQO madre corregida / 10.000. Anexo 1 exige usar estas concentraciones corregidas como valores X de la curva.
+PLANT_DQO CC;Y42;formula;"=IF(OR(S42=""""),"""",IFERROR(S42-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;AE42;formula;"=IFERROR(AVERAGE(Y42:Y44),"""")";Promedio absorbancia corregida del nivel.
+PLANT_DQO CC;AK42;formula;"=IFERROR((MAX(Y42:Y44)-MIN(Y42:Y44))/AE42,"""")";"RPD del triplicado = (max-min)/promedio (convencion de la hoja de curva del laboratorio). SM 1020 B.12f define RPD solo para 2 resultados; para >2 replicas SM 1020 B.1 usa %RSD. Criterio: el que fije el laboratorio (PR-11 5.7 / P-02)."
+PLANT_DQO CC;AO42;formula;"=IF(OR(AE42="""",M42="""",$K$21="""",$K$23=""""),"""",((AE42-$K$21)/$K$23-M42)/M42)";"Concentracion recalculada con la curva vs concentracion corregida del patron. SM 23a ed. 1020 B.11b: recalcular cada punto de calibracion; SM 5220 D.4c: rehacer la curva si los patrones difieren mas de +-5 % de la curva."
+PLANT_DQO CC;Y43;formula;"=IF(OR(S43=""""),"""",IFERROR(S43-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;Y44;formula;"=IF(OR(S44=""""),"""",IFERROR(S44-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;G45;entrada;;Concentracion teorica del nivel (mg/L), dato de preparacion del patron.
+PLANT_DQO CC;M45;formula;"=IF(OR(G45=""""),"""",IFERROR(G45*$AN$23/10000,""""))";PR-11 Reactivos + Anexo 1: cada patron se prepara diluyendo la madre nominal de 10.000 mg/L (15/20/40/60/80/100 mL a 1 L), por lo tanto Conc. corregida = Conc. teorica x DQO madre corregida / 10.000. Anexo 1 exige usar estas concentraciones corregidas como valores X de la curva.
+PLANT_DQO CC;Y45;formula;"=IF(OR(S45=""""),"""",IFERROR(S45-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;AE45;formula;"=IFERROR(AVERAGE(Y45:Y47),"""")";Promedio absorbancia corregida del nivel.
+PLANT_DQO CC;AK45;formula;"=IFERROR((MAX(Y45:Y47)-MIN(Y45:Y47))/AE45,"""")";"RPD del triplicado = (max-min)/promedio (convencion de la hoja de curva del laboratorio). SM 1020 B.12f define RPD solo para 2 resultados; para >2 replicas SM 1020 B.1 usa %RSD. Criterio: el que fije el laboratorio (PR-11 5.7 / P-02)."
+PLANT_DQO CC;AO45;formula;"=IF(OR(AE45="""",M45="""",$K$21="""",$K$23=""""),"""",((AE45-$K$21)/$K$23-M45)/M45)";"Concentracion recalculada con la curva vs concentracion corregida del patron. SM 23a ed. 1020 B.11b: recalcular cada punto de calibracion; SM 5220 D.4c: rehacer la curva si los patrones difieren mas de +-5 % de la curva."
+PLANT_DQO CC;Y46;formula;"=IF(OR(S46=""""),"""",IFERROR(S46-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;Y47;formula;"=IF(OR(S47=""""),"""",IFERROR(S47-$AB$21,""""))";PR-11 Anexo1: Absorbancia corregida = Absorbancia - promedio BM.
+PLANT_DQO CC;B50;entrada;;Diligenciar: observaciones.
+PLANT_DQO CC;P51;entrada;;Nombre y firma del servidor.
+PLANT_DQO CC;AH51;entrada;;Nombre y firma del perito par.
+PLANT_G&A;H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_G&A;V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_G&A;C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_G&A;I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_G&A;Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_G&A;AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_G&A;C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_G&A;I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_G&A;Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_G&A;AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_G&A;C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_G&A;I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_G&A;Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_G&A;AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_G&A;U21;formula;"=IF(OR(P21="""",K21=""""),"""",IFERROR(ABS(P21-K21),""""))";PR-19 §5.2 Act.1: control peso constante del vaso vacio BM, |Peso2-Peso1| (criterio <=0,5mg).
+PLANT_G&A;AF21;formula;"=IF(OR(AA21="""",P21=""""),"""",IFERROR(AA21-P21,""""))";PR-19 §5.2 Act.11/§5.3: Residuo BM = Peso3-Peso2.
+PLANT_G&A;AI21;formula;"=IF(OR(X21=""""),"""",IFERROR(1000*AF21/X21,""""))";PR-19 §5.3: G&A BM (mg/L) = 1000*Residuo/Volumen.
+PLANT_G&A;N25;formula;"=IF(OR(I25="""",D25=""""),"""",IFERROR(ABS(I25-D25),""""))";PR-19 §5.2 Act.1: control peso constante BFL.
+PLANT_G&A;Y25;formula;"=IF(OR(T25="""",I25=""""),"""",IFERROR(T25-I25,""""))";PR-19 §5.2 Act.11/§5.3: Residuo BFL = Peso3-Peso2.
+PLANT_G&A;AF25;formula;"=IF(OR(AB25="""",Q25=""""),"""",IFERROR(AB25/Q25*1000,""""))";G&A teorico BFL = Adicionado(mg)/Volumen(mL)*1000. SUPUESTO: PR-19 no lo formula literal, es conversion de unidades del valor teorico adicionado.
+PLANT_G&A;AJ25;formula;"=IF(OR(Q25=""""),"""",IFERROR(1000*Y25/Q25,""""))";PR-19 §5.3: G&A BFL medido = 1000*Residuo/Volumen.
+PLANT_G&A;AN25;formula;"=IFERROR(AJ25-$AI$21,"""")";"G&A BFL - BM. PR-19 §5.3 (""restar BM si es cuantificable"" -- aqui se resta siempre; ver nota si BM<LOD)."
+PLANT_G&A;AR25;formula;"=IFERROR(AN25/AF25,"""")";% Recuperacion BFL. SUPUESTO: convencion estandar, PR-19 §5.7 no da ecuacion.
+PLANT_G&A;N30;formula;"=IF(OR(I30="""",D30=""""),"""",IFERROR(ABS(I30-D30),""""))";PR-19 §5.2 Act.1: control peso constante MFL.
+PLANT_G&A;Y30;formula;"=IF(OR(T30="""",I30=""""),"""",IFERROR(T30-I30,""""))";PR-19 §5.2 Act.11/§5.3: Residuo MFL.
+PLANT_G&A;AJ30;formula;"=IF(OR(Q30=""""),"""",IFERROR(1000*Y30/Q30,""""))";G&A MFL medido.
+PLANT_G&A;AN30;formula;"=IFERROR(AJ30-$AI$21,"""")";G&A MFL - BM.
+PLANT_G&A;AR30;formula;"=IF(OR(AB30="""",AF30="""",Q30=""""),"""",IFERROR((AN30-AB30)/(AF30/Q30*1000),""""))";% Recuperacion MFL = (medido-matriz sin fortificar)/teorico adicionado. SUPUESTO: convencion estandar QC.
+PLANT_G&A;P35;entrada;;Diligenciar: número de OT.
+PLANT_G&A;AF35;entrada;;Diligenciar: hora de inicio.
+PLANT_G&A;V38;formula;"=IF(OR(Q38="""",L38=""""),"""",IFERROR(ABS(Q38-L38),""""))";PR-19 §5.2 Act.1: control peso constante muestra.
+PLANT_G&A;AG38;formula;"=IF(OR(AB38="""",Q38=""""),"""",IFERROR(AB38-Q38,""""))";PR-19 §5.2 Act.11/§5.3: Residuo muestra.
+PLANT_G&A;AJ38;formula;"=IF(OR(Y38=""""),"""",IFERROR(ROUND(1000*AG38/Y38-$AI$21,2),""""))";PR-19 §5.3/§5.4: G&A muestra = 1000*Residuo/Volumen - BM, 2 decimales.
+PLANT_G&A;AN38;entrada;;PENDIENTE: PR-19 §5.5 no da formula de incertidumbre combinada. Entrada manual.
+PLANT_G&A;V39;formula;"=IF(OR(Q39="""",L39=""""),"""",IFERROR(ABS(Q39-L39),""""))";PR-19 §5.2 Act.1: control peso constante muestra.
+PLANT_G&A;AG39;formula;"=IF(OR(AB39="""",Q39=""""),"""",IFERROR(AB39-Q39,""""))";PR-19 §5.2 Act.11/§5.3: Residuo muestra.
+PLANT_G&A;AJ39;formula;"=IF(OR(Y39=""""),"""",IFERROR(ROUND(1000*AG39/Y39-$AI$21,2),""""))";PR-19 §5.3/§5.4: G&A muestra = 1000*Residuo/Volumen - BM, 2 decimales.
+PLANT_G&A;AN39;entrada;;PENDIENTE: PR-19 §5.5 no da formula de incertidumbre combinada. Entrada manual.
+PLANT_G&A;B42;entrada;;Diligenciar: observaciones.
+PLANT_G&A;P43;entrada;;Nombre y firma del servidor.
+PLANT_G&A;AH43;entrada;;Nombre y firma del perito par.
+PLANT_Hg-a;H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Hg-a;V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Hg-a;C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-a;I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-a;Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-a;AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-a;C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-a;I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-a;Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-a;AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-a;C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-a;I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-a;Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-a;AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-a;AJ20;entrada;;Diligenciar: lote del patrón usado.
+PLANT_Hg-a;AJ21;entrada;;Diligenciar: fecha de vencimiento del patrón (AAAA-MM-DD).
+PLANT_Hg-a;J27;entrada;;Diligenciar: concentracion certificada de la solucion madre (µg/L), p.ej. 1 001 000 µg/L.
+PLANT_Hg-a;T27;entrada;;Diligenciar: concentracion teorica (nominal) del estandar (µg/L).
+PLANT_Hg-a;Y27;formula;"=IF(OR(F27="""",J27="""",O27=""""),"""",F27*J27/O27)";"Concentracion corregida = volumen sln estandar x concentracion sln estandar / volumen final corregido (practica del laboratorio OT [retirada]; resuelve PR-15 5.3.2)."
+PLANT_Hg-a;AG27;entrada;;Diligenciar: valor teorico del BFL = concentracion corregida del estandar usado (columna Y). % Recuperacion = medido/teorico x 100 (SM 1020 B.12c).
+PLANT_Hg-a;AO27;formula;"=IF(OR(AK27="""",AG27=""""),"""",IFERROR(AK27/AG27,""""))";% Recuperacion BFL = medido/teorico. SUPUESTO: convencion estandar.
+PLANT_Hg-a;J28;formula;"=IF(Y27="""","""",Y27)";Concentracion de partida = concentracion corregida del estandar anterior (cadena de diluciones, practica del laboratorio OT [retirada]).
+PLANT_Hg-a;T28;entrada;;Diligenciar: concentracion teorica (nominal) del estandar (µg/L).
+PLANT_Hg-a;Y28;formula;"=IF(OR(F28="""",J28="""",O28=""""),"""",F28*J28/O28)";"Concentracion corregida = volumen sln estandar x concentracion sln estandar / volumen final corregido (practica del laboratorio OT [retirada]; resuelve PR-15 5.3.2)."
+PLANT_Hg-a;AG28;entrada;;Diligenciar: valor teorico del BFL = concentracion corregida del estandar usado (columna Y). % Recuperacion = medido/teorico x 100 (SM 1020 B.12c).
+PLANT_Hg-a;AO28;formula;"=IF(OR(AK28="""",AG28=""""),"""",IFERROR(AK28/AG28,""""))";% Recuperacion BFL = medido/teorico. SUPUESTO: convencion estandar.
+PLANT_Hg-a;J29;formula;"=IF(Y28="""","""",Y28)";Concentracion de partida = concentracion corregida del estandar anterior (cadena de diluciones, practica del laboratorio OT [retirada]).
+PLANT_Hg-a;T29;entrada;;Diligenciar: concentracion teorica (nominal) del estandar (µg/L).
+PLANT_Hg-a;Y29;formula;"=IF(OR(F29="""",J29="""",O29=""""),"""",F29*J29/O29)";"Concentracion corregida = volumen sln estandar x concentracion sln estandar / volumen final corregido (practica del laboratorio OT [retirada]; resuelve PR-15 5.3.2)."
+PLANT_Hg-a;AG29;entrada;;Diligenciar: valor teorico del BFL = concentracion corregida del estandar usado (columna Y). % Recuperacion = medido/teorico x 100 (SM 1020 B.12c).
+PLANT_Hg-a;AO29;formula;"=IF(OR(AK29="""",AG29=""""),"""",IFERROR(AK29/AG29,""""))";% Recuperacion BFL = medido/teorico. SUPUESTO: convencion estandar.
+PLANT_Hg-a;J30;formula;"=IF(Y29="""","""",Y29)";Concentracion de partida = concentracion corregida del estandar anterior (cadena de diluciones, practica del laboratorio OT [retirada]).
+PLANT_Hg-a;T30;entrada;;Diligenciar: concentracion teorica (nominal) del estandar (µg/L).
+PLANT_Hg-a;Y30;formula;"=IF(OR(F30="""",J30="""",O30=""""),"""",F30*J30/O30)";"Concentracion corregida = volumen sln estandar x concentracion sln estandar / volumen final corregido (practica del laboratorio OT [retirada]; resuelve PR-15 5.3.2)."
+PLANT_Hg-a;AG30;entrada;;Diligenciar: valor teorico del BFL = concentracion corregida del estandar usado (columna Y). % Recuperacion = medido/teorico x 100 (SM 1020 B.12c).
+PLANT_Hg-a;AO30;formula;"=IF(OR(AK30="""",AG30=""""),"""",IFERROR(AK30/AG30,""""))";% Recuperacion BFL = medido/teorico. SUPUESTO: convencion estandar.
+PLANT_Hg-a;Z34;formula;"=IF(OR(Q34="""",L34="""",I34=""""),"""",Q34*L34/I34)";Concentracion adicionada = volumen adicionado x concentracion del patron / volumen corregido (OT [retirada]).
+PLANT_Hg-a;AJ34;formula;"=IF(OR(AE34="""",U34="""",Z34=""""),"""",(AE34-U34)/Z34)";"% Recuperacion MFL = (medido - concentracion de la matriz)/concentracion adicionada x 100 (SM 1020 B.12e; practica del laboratorio OT [retirada]). Resuelve el pendiente critico del PR-15 (la multiplicacion del texto es un error de transcripcion)."
+PLANT_Hg-a;Z35;formula;"=IF(OR(Q35="""",L35="""",I35=""""),"""",Q35*L35/I35)";Concentracion adicionada = volumen adicionado x concentracion del patron / volumen corregido (OT [retirada]).
+PLANT_Hg-a;AJ35;formula;"=IF(OR(AE35="""",U35="""",Z35=""""),"""",(AE35-U35)/Z35)";"% Recuperacion MFL = (medido - concentracion de la matriz)/concentracion adicionada x 100 (SM 1020 B.12e; practica del laboratorio OT [retirada]). Resuelve el pendiente critico del PR-15 (la multiplicacion del texto es un error de transcripcion)."
+PLANT_Hg-a;U40;entrada;;Diligenciar: concentracion teorica del estandar del LCM.
+PLANT_Hg-a;Z40;entrada;;Diligenciar: concentracion corregida del estandar del LCM (misma regla de la columna Y).
+PLANT_Hg-a;AJ40;formula;"=IF(OR(AE40="""",Z40=""""),"""",IFERROR(AE40/Z40,""""))";% Recuperacion LCM = medido/corregido.
+PLANT_Hg-a;P50;entrada;;Diligenciar: numero de OT.
+PLANT_Hg-a;AF50;entrada;;Diligenciar: hora de inicio.
+PLANT_Hg-a;P53;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;Z53;formula;"=IFERROR(AVERAGE(U53:U54),"""")";Promedio de duplicados.
+PLANT_Hg-a;AE53;formula;"=IF(Z53="""","""",IF(Z53<1,""< LCM"",Z53*IF(ISNUMBER(P53),IF(P53<1,1/P53,P53),IF(ISERROR(FIND(""/"",P53)),1,VALUE(MID(P53,FIND(""/"",P53)+1,20))/VALUE(LEFT(P53,FIND(""/"",P53)-1))))/1000))";"Resultado (mg/L) = promedio (µg/L) x dilucion / 1000. ""< LCM"" si el promedio medido es < 1 µg/L (LCM = 0,001 mg/L, practica del laboratorio OT [retirada])."
+PLANT_Hg-a;AJ53;formula;"=IFERROR(IF(AE53="""","""",IF(AE53=""< LCM"",""N.A."",IF($AJ$69="""","""",ROUND(2*$AJ$69*AE53,1-INT(LOG10(2*$AJ$69*AE53)))))),"""")";U = 2 x u_rel x resultado (k=2, GUM 6.2), 2 cifras significativas. u_rel en AJ69.
+PLANT_Hg-a;AO53;formula;"=IF(OR(U53="""",U54=""""),"""",IF(Z53="""","""",IF(AE53=""< LCM"",""N.A."",ABS(U53-U54)/Z53)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-20 %. (La hoja OT [retirada] lo calculaba sin valor absoluto.)
+PLANT_Hg-a;P54;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;P55;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;Z55;formula;"=IFERROR(AVERAGE(U55:U56),"""")";Promedio de duplicados.
+PLANT_Hg-a;AE55;formula;"=IF(Z55="""","""",IF(Z55<1,""< LCM"",Z55*IF(ISNUMBER(P55),IF(P55<1,1/P55,P55),IF(ISERROR(FIND(""/"",P55)),1,VALUE(MID(P55,FIND(""/"",P55)+1,20))/VALUE(LEFT(P55,FIND(""/"",P55)-1))))/1000))";"Resultado (mg/L) = promedio (µg/L) x dilucion / 1000. ""< LCM"" si el promedio medido es < 1 µg/L (LCM = 0,001 mg/L, practica del laboratorio OT [retirada])."
+PLANT_Hg-a;AJ55;formula;"=IFERROR(IF(AE55="""","""",IF(AE55=""< LCM"",""N.A."",IF($AJ$69="""","""",ROUND(2*$AJ$69*AE55,1-INT(LOG10(2*$AJ$69*AE55)))))),"""")";U = 2 x u_rel x resultado (k=2, GUM 6.2), 2 cifras significativas. u_rel en AJ69.
+PLANT_Hg-a;AO55;formula;"=IF(OR(U55="""",U56=""""),"""",IF(Z55="""","""",IF(AE55=""< LCM"",""N.A."",ABS(U55-U56)/Z55)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-20 %. (La hoja OT [retirada] lo calculaba sin valor absoluto.)
+PLANT_Hg-a;P56;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;P57;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;Z57;formula;"=IFERROR(AVERAGE(U57:U58),"""")";Promedio de duplicados.
+PLANT_Hg-a;AE57;formula;"=IF(Z57="""","""",IF(Z57<1,""< LCM"",Z57*IF(ISNUMBER(P57),IF(P57<1,1/P57,P57),IF(ISERROR(FIND(""/"",P57)),1,VALUE(MID(P57,FIND(""/"",P57)+1,20))/VALUE(LEFT(P57,FIND(""/"",P57)-1))))/1000))";"Resultado (mg/L) = promedio (µg/L) x dilucion / 1000. ""< LCM"" si el promedio medido es < 1 µg/L (LCM = 0,001 mg/L, practica del laboratorio OT [retirada])."
+PLANT_Hg-a;AJ57;formula;"=IFERROR(IF(AE57="""","""",IF(AE57=""< LCM"",""N.A."",IF($AJ$69="""","""",ROUND(2*$AJ$69*AE57,1-INT(LOG10(2*$AJ$69*AE57)))))),"""")";U = 2 x u_rel x resultado (k=2, GUM 6.2), 2 cifras significativas. u_rel en AJ69.
+PLANT_Hg-a;AO57;formula;"=IF(OR(U57="""",U58=""""),"""",IF(Z57="""","""",IF(AE57=""< LCM"",""N.A."",ABS(U57-U58)/Z57)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-20 %. (La hoja OT [retirada] lo calculaba sin valor absoluto.)
+PLANT_Hg-a;P58;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;P59;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;Z59;formula;"=IFERROR(AVERAGE(U59:U60),"""")";Promedio de duplicados.
+PLANT_Hg-a;AE59;formula;"=IF(Z59="""","""",IF(Z59<1,""< LCM"",Z59*IF(ISNUMBER(P59),IF(P59<1,1/P59,P59),IF(ISERROR(FIND(""/"",P59)),1,VALUE(MID(P59,FIND(""/"",P59)+1,20))/VALUE(LEFT(P59,FIND(""/"",P59)-1))))/1000))";"Resultado (mg/L) = promedio (µg/L) x dilucion / 1000. ""< LCM"" si el promedio medido es < 1 µg/L (LCM = 0,001 mg/L, practica del laboratorio OT [retirada])."
+PLANT_Hg-a;AJ59;formula;"=IFERROR(IF(AE59="""","""",IF(AE59=""< LCM"",""N.A."",IF($AJ$69="""","""",ROUND(2*$AJ$69*AE59,1-INT(LOG10(2*$AJ$69*AE59)))))),"""")";U = 2 x u_rel x resultado (k=2, GUM 6.2), 2 cifras significativas. u_rel en AJ69.
+PLANT_Hg-a;AO59;formula;"=IF(OR(U59="""",U60=""""),"""",IF(Z59="""","""",IF(AE59=""< LCM"",""N.A."",ABS(U59-U60)/Z59)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-20 %. (La hoja OT [retirada] lo calculaba sin valor absoluto.)
+PLANT_Hg-a;P60;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;P61;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;Z61;formula;"=IFERROR(AVERAGE(U61:U62),"""")";Promedio de duplicados.
+PLANT_Hg-a;AE61;formula;"=IF(Z61="""","""",IF(Z61<1,""< LCM"",Z61*IF(ISNUMBER(P61),IF(P61<1,1/P61,P61),IF(ISERROR(FIND(""/"",P61)),1,VALUE(MID(P61,FIND(""/"",P61)+1,20))/VALUE(LEFT(P61,FIND(""/"",P61)-1))))/1000))";"Resultado (mg/L) = promedio (µg/L) x dilucion / 1000. ""< LCM"" si el promedio medido es < 1 µg/L (LCM = 0,001 mg/L, practica del laboratorio OT [retirada])."
+PLANT_Hg-a;AJ61;formula;"=IFERROR(IF(AE61="""","""",IF(AE61=""< LCM"",""N.A."",IF($AJ$69="""","""",ROUND(2*$AJ$69*AE61,1-INT(LOG10(2*$AJ$69*AE61)))))),"""")";U = 2 x u_rel x resultado (k=2, GUM 6.2), 2 cifras significativas. u_rel en AJ69.
+PLANT_Hg-a;AO61;formula;"=IF(OR(U61="""",U62=""""),"""",IF(Z61="""","""",IF(AE61=""< LCM"",""N.A."",ABS(U61-U62)/Z61)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-20 %. (La hoja OT [retirada] lo calculaba sin valor absoluto.)
+PLANT_Hg-a;P62;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;P63;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;Z63;formula;"=IFERROR(AVERAGE(U63:U64),"""")";Promedio de duplicados.
+PLANT_Hg-a;AE63;formula;"=IF(Z63="""","""",IF(Z63<1,""< LCM"",Z63*IF(ISNUMBER(P63),IF(P63<1,1/P63,P63),IF(ISERROR(FIND(""/"",P63)),1,VALUE(MID(P63,FIND(""/"",P63)+1,20))/VALUE(LEFT(P63,FIND(""/"",P63)-1))))/1000))";"Resultado (mg/L) = promedio (µg/L) x dilucion / 1000. ""< LCM"" si el promedio medido es < 1 µg/L (LCM = 0,001 mg/L, practica del laboratorio OT [retirada])."
+PLANT_Hg-a;AJ63;formula;"=IFERROR(IF(AE63="""","""",IF(AE63=""< LCM"",""N.A."",IF($AJ$69="""","""",ROUND(2*$AJ$69*AE63,1-INT(LOG10(2*$AJ$69*AE63)))))),"""")";U = 2 x u_rel x resultado (k=2, GUM 6.2), 2 cifras significativas. u_rel en AJ69.
+PLANT_Hg-a;AO63;formula;"=IF(OR(U63="""",U64=""""),"""",IF(Z63="""","""",IF(AE63=""< LCM"",""N.A."",ABS(U63-U64)/Z63)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-20 %. (La hoja OT [retirada] lo calculaba sin valor absoluto.)
+PLANT_Hg-a;P64;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;P65;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;Z65;formula;"=IFERROR(AVERAGE(U65:U66),"""")";Promedio de duplicados.
+PLANT_Hg-a;AE65;formula;"=IF(Z65="""","""",IF(Z65<1,""< LCM"",Z65*IF(ISNUMBER(P65),IF(P65<1,1/P65,P65),IF(ISERROR(FIND(""/"",P65)),1,VALUE(MID(P65,FIND(""/"",P65)+1,20))/VALUE(LEFT(P65,FIND(""/"",P65)-1))))/1000))";"Resultado (mg/L) = promedio (µg/L) x dilucion / 1000. ""< LCM"" si el promedio medido es < 1 µg/L (LCM = 0,001 mg/L, practica del laboratorio OT [retirada])."
+PLANT_Hg-a;AJ65;formula;"=IFERROR(IF(AE65="""","""",IF(AE65=""< LCM"",""N.A."",IF($AJ$69="""","""",ROUND(2*$AJ$69*AE65,1-INT(LOG10(2*$AJ$69*AE65)))))),"""")";U = 2 x u_rel x resultado (k=2, GUM 6.2), 2 cifras significativas. u_rel en AJ69.
+PLANT_Hg-a;AO65;formula;"=IF(OR(U65="""",U66=""""),"""",IF(Z65="""","""",IF(AE65=""< LCM"",""N.A."",ABS(U65-U66)/Z65)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-20 %. (La hoja OT [retirada] lo calculaba sin valor absoluto.)
+PLANT_Hg-a;P66;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;P67;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;Z67;formula;"=IFERROR(AVERAGE(U67:U68),"""")";Promedio de duplicados.
+PLANT_Hg-a;AE67;formula;"=IF(Z67="""","""",IF(Z67<1,""< LCM"",Z67*IF(ISNUMBER(P67),IF(P67<1,1/P67,P67),IF(ISERROR(FIND(""/"",P67)),1,VALUE(MID(P67,FIND(""/"",P67)+1,20))/VALUE(LEFT(P67,FIND(""/"",P67)-1))))/1000))";"Resultado (mg/L) = promedio (µg/L) x dilucion / 1000. ""< LCM"" si el promedio medido es < 1 µg/L (LCM = 0,001 mg/L, practica del laboratorio OT [retirada])."
+PLANT_Hg-a;AJ67;formula;"=IFERROR(IF(AE67="""","""",IF(AE67=""< LCM"",""N.A."",IF($AJ$69="""","""",ROUND(2*$AJ$69*AE67,1-INT(LOG10(2*$AJ$69*AE67)))))),"""")";U = 2 x u_rel x resultado (k=2, GUM 6.2), 2 cifras significativas. u_rel en AJ69.
+PLANT_Hg-a;AO67;formula;"=IF(OR(U67="""",U68=""""),"""",IF(Z67="""","""",IF(AE67=""< LCM"",""N.A."",ABS(U67-U68)/Z67)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-20 %. (La hoja OT [retirada] lo calculaba sin valor absoluto.)
+PLANT_Hg-a;P68;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-a;AJ69;entrada;;u_rel del metodo (k=1). 4,54 % tomado de la practica del laboratorio (OT [retirada]). PENDIENTE: confirmar con validacion.
+PLANT_Hg-a;B72;entrada;;Diligenciar: observaciones.
+PLANT_Hg-a;P73;entrada;;Nombre y firma del servidor.
+PLANT_Hg-a;AH73;entrada;;Nombre y firma del perito par.
+PLANT_Hg-s;H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Hg-s;V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Hg-s;C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-s;I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-s;Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-s;AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-s;C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-s;I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-s;Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-s;AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-s;C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-s;I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-s;Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Hg-s;AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Hg-s;AJ20;entrada;;Diligenciar: lote del patrón usado.
+PLANT_Hg-s;AJ21;entrada;;Diligenciar: fecha de vencimiento del patrón (AAAA-MM-DD).
+PLANT_Hg-s;J27;entrada;;Diligenciar: concentracion certificada de la solucion madre (µg/L), p.ej. 1 001 000 µg/L.
+PLANT_Hg-s;T27;entrada;;Diligenciar: concentracion teorica (nominal) del estandar (µg/L).
+PLANT_Hg-s;Y27;formula;"=IF(OR(F27="""",J27="""",O27=""""),"""",F27*J27/O27)";"Concentracion corregida = volumen sln estandar x concentracion sln estandar / volumen final corregido (practica del laboratorio OT [retirada]; resuelve PR-15 5.3.2)."
+PLANT_Hg-s;AG27;entrada;;Diligenciar: valor teorico del BFL = concentracion corregida del estandar usado (columna Y). % Recuperacion = medido/teorico x 100 (SM 1020 B.12c).
+PLANT_Hg-s;AO27;formula;"=IF(OR(AK27="""",AG27=""""),"""",IFERROR(AK27/AG27,""""))";% Recuperacion BFL = medido/teorico. SUPUESTO: convencion estandar.
+PLANT_Hg-s;J28;formula;"=IF(Y27="""","""",Y27)";Concentracion de partida = concentracion corregida del estandar anterior (cadena de diluciones, practica del laboratorio OT [retirada]).
+PLANT_Hg-s;T28;entrada;;Diligenciar: concentracion teorica (nominal) del estandar (µg/L).
+PLANT_Hg-s;Y28;formula;"=IF(OR(F28="""",J28="""",O28=""""),"""",F28*J28/O28)";"Concentracion corregida = volumen sln estandar x concentracion sln estandar / volumen final corregido (practica del laboratorio OT [retirada]; resuelve PR-15 5.3.2)."
+PLANT_Hg-s;AG28;entrada;;Diligenciar: valor teorico del BFL = concentracion corregida del estandar usado (columna Y). % Recuperacion = medido/teorico x 100 (SM 1020 B.12c).
+PLANT_Hg-s;AO28;formula;"=IF(OR(AK28="""",AG28=""""),"""",IFERROR(AK28/AG28,""""))";% Recuperacion BFL = medido/teorico. SUPUESTO: convencion estandar.
+PLANT_Hg-s;J29;formula;"=IF(Y28="""","""",Y28)";Concentracion de partida = concentracion corregida del estandar anterior (cadena de diluciones, practica del laboratorio OT [retirada]).
+PLANT_Hg-s;T29;entrada;;Diligenciar: concentracion teorica (nominal) del estandar (µg/L).
+PLANT_Hg-s;Y29;formula;"=IF(OR(F29="""",J29="""",O29=""""),"""",F29*J29/O29)";"Concentracion corregida = volumen sln estandar x concentracion sln estandar / volumen final corregido (practica del laboratorio OT [retirada]; resuelve PR-15 5.3.2)."
+PLANT_Hg-s;AG29;entrada;;Diligenciar: valor teorico del BFL = concentracion corregida del estandar usado (columna Y). % Recuperacion = medido/teorico x 100 (SM 1020 B.12c).
+PLANT_Hg-s;AO29;formula;"=IF(OR(AK29="""",AG29=""""),"""",IFERROR(AK29/AG29,""""))";% Recuperacion BFL = medido/teorico. SUPUESTO: convencion estandar.
+PLANT_Hg-s;J30;formula;"=IF(Y29="""","""",Y29)";Concentracion de partida = concentracion corregida del estandar anterior (cadena de diluciones, practica del laboratorio OT [retirada]).
+PLANT_Hg-s;T30;entrada;;Diligenciar: concentracion teorica (nominal) del estandar (µg/L).
+PLANT_Hg-s;Y30;formula;"=IF(OR(F30="""",J30="""",O30=""""),"""",F30*J30/O30)";"Concentracion corregida = volumen sln estandar x concentracion sln estandar / volumen final corregido (practica del laboratorio OT [retirada]; resuelve PR-15 5.3.2)."
+PLANT_Hg-s;AG30;entrada;;Diligenciar: valor teorico del BFL = concentracion corregida del estandar usado (columna Y). % Recuperacion = medido/teorico x 100 (SM 1020 B.12c).
+PLANT_Hg-s;AO30;formula;"=IF(OR(AK30="""",AG30=""""),"""",IFERROR(AK30/AG30,""""))";% Recuperacion BFL = medido/teorico. SUPUESTO: convencion estandar.
+PLANT_Hg-s;Z34;formula;"=IF(OR(Q34="""",L34="""",I34=""""),"""",I34*L34/Q34)";Concentracion adicionada (µg/kg) = volumen de patron (mL) x concentracion del patron (µg/L) / peso de muestra (g) (OT [retirada]). CORREGIDO: la formula anterior estaba invertida.
+PLANT_Hg-s;AJ34;formula;"=IF(OR(AE34="""",U34="""",Z34=""""),"""",(AE34-U34)/Z34)";"% Recuperacion MFL = (medido - concentracion de la matriz)/concentracion adicionada x 100 (SM 1020 B.12e; practica del laboratorio OT [retirada]). Resuelve el pendiente critico del PR-15 (la multiplicacion del texto es un error de transcripcion)."
+PLANT_Hg-s;Z35;formula;"=IF(OR(Q35="""",L35="""",I35=""""),"""",I35*L35/Q35)";Concentracion adicionada (µg/kg) = volumen de patron (mL) x concentracion del patron (µg/L) / peso de muestra (g) (OT [retirada]). CORREGIDO: la formula anterior estaba invertida.
+PLANT_Hg-s;AJ35;formula;"=IF(OR(AE35="""",U35="""",Z35=""""),"""",(AE35-U35)/Z35)";"% Recuperacion MFL = (medido - concentracion de la matriz)/concentracion adicionada x 100 (SM 1020 B.12e; practica del laboratorio OT [retirada]). Resuelve el pendiente critico del PR-15 (la multiplicacion del texto es un error de transcripcion)."
+PLANT_Hg-s;U40;entrada;;Diligenciar: concentracion teorica del estandar del LCM.
+PLANT_Hg-s;Z40;entrada;;Diligenciar: concentracion corregida del estandar del LCM (misma regla de la columna Y).
+PLANT_Hg-s;AJ40;formula;"=IF(OR(AE40="""",Z40=""""),"""",IFERROR(AE40/Z40,""""))";% Recuperacion LCM = medido/corregido.
+PLANT_Hg-s;P50;entrada;;Diligenciar: numero de OT.
+PLANT_Hg-s;AF50;entrada;;Diligenciar: hora de inicio.
+PLANT_Hg-s;H53;entrada;;Diligenciar: porcentaje de solidos (base seca, %) = 100 - % humedad, de PR-09.
+PLANT_Hg-s;Q53;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;AB53;formula;"=IFERROR(AVERAGE(W53:W54),"""")";Promedio de duplicados.
+PLANT_Hg-s;AG53;formula;"=IF(OR(AB53="""",H53=""""),"""",IF(AB53<3,""< LCM"",AB53*IF(ISNUMBER(Q53),IF(Q53<1,1/Q53,Q53),IF(ISERROR(FIND(""/"",Q53)),1,VALUE(MID(Q53,FIND(""/"",Q53)+1,20))/VALUE(LEFT(Q53,FIND(""/"",Q53)-1))))/1000*100/H53))";"Resultado en base seca (mg/kg) = promedio (µg/kg)/1000 x dilucion x 100/%base seca (practica del laboratorio OT [retirada]; resuelve el pendiente de base seca). ""< LCM"" si el promedio < 3 µg/kg."
+PLANT_Hg-s;AL53;formula;"=IFERROR(IF(AG53="""","""",IF(AG53=""< LCM"",""N.A."",IF($AL$69="""","""",ROUND(2*$AL$69*AG53,1-INT(LOG10(2*$AL$69*AG53)))))),"""")";U = 2 x u_rel x resultado base seca (k=2, GUM 6.2), 2 cifras significativas. u_rel en AL69.
+PLANT_Hg-s;AP53;formula;"=IF(OR(W53="""",W54=""""),"""",IF(AB53="""","""",IF(AG53=""< LCM"",""N.A."",ABS(W53-W54)/AB53)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-30 %.
+PLANT_Hg-s;Q54;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;H55;entrada;;Diligenciar: porcentaje de solidos (base seca, %) = 100 - % humedad, de PR-09.
+PLANT_Hg-s;Q55;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;AB55;formula;"=IFERROR(AVERAGE(W55:W56),"""")";Promedio de duplicados.
+PLANT_Hg-s;AG55;formula;"=IF(OR(AB55="""",H55=""""),"""",IF(AB55<3,""< LCM"",AB55*IF(ISNUMBER(Q55),IF(Q55<1,1/Q55,Q55),IF(ISERROR(FIND(""/"",Q55)),1,VALUE(MID(Q55,FIND(""/"",Q55)+1,20))/VALUE(LEFT(Q55,FIND(""/"",Q55)-1))))/1000*100/H55))";"Resultado en base seca (mg/kg) = promedio (µg/kg)/1000 x dilucion x 100/%base seca (practica del laboratorio OT [retirada]; resuelve el pendiente de base seca). ""< LCM"" si el promedio < 3 µg/kg."
+PLANT_Hg-s;AL55;formula;"=IFERROR(IF(AG55="""","""",IF(AG55=""< LCM"",""N.A."",IF($AL$69="""","""",ROUND(2*$AL$69*AG55,1-INT(LOG10(2*$AL$69*AG55)))))),"""")";U = 2 x u_rel x resultado base seca (k=2, GUM 6.2), 2 cifras significativas. u_rel en AL69.
+PLANT_Hg-s;AP55;formula;"=IF(OR(W55="""",W56=""""),"""",IF(AB55="""","""",IF(AG55=""< LCM"",""N.A."",ABS(W55-W56)/AB55)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-30 %.
+PLANT_Hg-s;Q56;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;H57;entrada;;Diligenciar: porcentaje de solidos (base seca, %) = 100 - % humedad, de PR-09.
+PLANT_Hg-s;Q57;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;AB57;formula;"=IFERROR(AVERAGE(W57:W58),"""")";Promedio de duplicados.
+PLANT_Hg-s;AG57;formula;"=IF(OR(AB57="""",H57=""""),"""",IF(AB57<3,""< LCM"",AB57*IF(ISNUMBER(Q57),IF(Q57<1,1/Q57,Q57),IF(ISERROR(FIND(""/"",Q57)),1,VALUE(MID(Q57,FIND(""/"",Q57)+1,20))/VALUE(LEFT(Q57,FIND(""/"",Q57)-1))))/1000*100/H57))";"Resultado en base seca (mg/kg) = promedio (µg/kg)/1000 x dilucion x 100/%base seca (practica del laboratorio OT [retirada]; resuelve el pendiente de base seca). ""< LCM"" si el promedio < 3 µg/kg."
+PLANT_Hg-s;AL57;formula;"=IFERROR(IF(AG57="""","""",IF(AG57=""< LCM"",""N.A."",IF($AL$69="""","""",ROUND(2*$AL$69*AG57,1-INT(LOG10(2*$AL$69*AG57)))))),"""")";U = 2 x u_rel x resultado base seca (k=2, GUM 6.2), 2 cifras significativas. u_rel en AL69.
+PLANT_Hg-s;AP57;formula;"=IF(OR(W57="""",W58=""""),"""",IF(AB57="""","""",IF(AG57=""< LCM"",""N.A."",ABS(W57-W58)/AB57)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-30 %.
+PLANT_Hg-s;Q58;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;H59;entrada;;Diligenciar: porcentaje de solidos (base seca, %) = 100 - % humedad, de PR-09.
+PLANT_Hg-s;Q59;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;AB59;formula;"=IFERROR(AVERAGE(W59:W60),"""")";Promedio de duplicados.
+PLANT_Hg-s;AG59;formula;"=IF(OR(AB59="""",H59=""""),"""",IF(AB59<3,""< LCM"",AB59*IF(ISNUMBER(Q59),IF(Q59<1,1/Q59,Q59),IF(ISERROR(FIND(""/"",Q59)),1,VALUE(MID(Q59,FIND(""/"",Q59)+1,20))/VALUE(LEFT(Q59,FIND(""/"",Q59)-1))))/1000*100/H59))";"Resultado en base seca (mg/kg) = promedio (µg/kg)/1000 x dilucion x 100/%base seca (practica del laboratorio OT [retirada]; resuelve el pendiente de base seca). ""< LCM"" si el promedio < 3 µg/kg."
+PLANT_Hg-s;AL59;formula;"=IFERROR(IF(AG59="""","""",IF(AG59=""< LCM"",""N.A."",IF($AL$69="""","""",ROUND(2*$AL$69*AG59,1-INT(LOG10(2*$AL$69*AG59)))))),"""")";U = 2 x u_rel x resultado base seca (k=2, GUM 6.2), 2 cifras significativas. u_rel en AL69.
+PLANT_Hg-s;AP59;formula;"=IF(OR(W59="""",W60=""""),"""",IF(AB59="""","""",IF(AG59=""< LCM"",""N.A."",ABS(W59-W60)/AB59)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-30 %.
+PLANT_Hg-s;Q60;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;H61;entrada;;Diligenciar: porcentaje de solidos (base seca, %) = 100 - % humedad, de PR-09.
+PLANT_Hg-s;Q61;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;AB61;formula;"=IFERROR(AVERAGE(W61:W62),"""")";Promedio de duplicados.
+PLANT_Hg-s;AG61;formula;"=IF(OR(AB61="""",H61=""""),"""",IF(AB61<3,""< LCM"",AB61*IF(ISNUMBER(Q61),IF(Q61<1,1/Q61,Q61),IF(ISERROR(FIND(""/"",Q61)),1,VALUE(MID(Q61,FIND(""/"",Q61)+1,20))/VALUE(LEFT(Q61,FIND(""/"",Q61)-1))))/1000*100/H61))";"Resultado en base seca (mg/kg) = promedio (µg/kg)/1000 x dilucion x 100/%base seca (practica del laboratorio OT [retirada]; resuelve el pendiente de base seca). ""< LCM"" si el promedio < 3 µg/kg."
+PLANT_Hg-s;AL61;formula;"=IFERROR(IF(AG61="""","""",IF(AG61=""< LCM"",""N.A."",IF($AL$69="""","""",ROUND(2*$AL$69*AG61,1-INT(LOG10(2*$AL$69*AG61)))))),"""")";U = 2 x u_rel x resultado base seca (k=2, GUM 6.2), 2 cifras significativas. u_rel en AL69.
+PLANT_Hg-s;AP61;formula;"=IF(OR(W61="""",W62=""""),"""",IF(AB61="""","""",IF(AG61=""< LCM"",""N.A."",ABS(W61-W62)/AB61)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-30 %.
+PLANT_Hg-s;Q62;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;H63;entrada;;Diligenciar: porcentaje de solidos (base seca, %) = 100 - % humedad, de PR-09.
+PLANT_Hg-s;Q63;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;AB63;formula;"=IFERROR(AVERAGE(W63:W64),"""")";Promedio de duplicados.
+PLANT_Hg-s;AG63;formula;"=IF(OR(AB63="""",H63=""""),"""",IF(AB63<3,""< LCM"",AB63*IF(ISNUMBER(Q63),IF(Q63<1,1/Q63,Q63),IF(ISERROR(FIND(""/"",Q63)),1,VALUE(MID(Q63,FIND(""/"",Q63)+1,20))/VALUE(LEFT(Q63,FIND(""/"",Q63)-1))))/1000*100/H63))";"Resultado en base seca (mg/kg) = promedio (µg/kg)/1000 x dilucion x 100/%base seca (practica del laboratorio OT [retirada]; resuelve el pendiente de base seca). ""< LCM"" si el promedio < 3 µg/kg."
+PLANT_Hg-s;AL63;formula;"=IFERROR(IF(AG63="""","""",IF(AG63=""< LCM"",""N.A."",IF($AL$69="""","""",ROUND(2*$AL$69*AG63,1-INT(LOG10(2*$AL$69*AG63)))))),"""")";U = 2 x u_rel x resultado base seca (k=2, GUM 6.2), 2 cifras significativas. u_rel en AL69.
+PLANT_Hg-s;AP63;formula;"=IF(OR(W63="""",W64=""""),"""",IF(AB63="""","""",IF(AG63=""< LCM"",""N.A."",ABS(W63-W64)/AB63)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-30 %.
+PLANT_Hg-s;Q64;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;H65;entrada;;Diligenciar: porcentaje de solidos (base seca, %) = 100 - % humedad, de PR-09.
+PLANT_Hg-s;Q65;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;AB65;formula;"=IFERROR(AVERAGE(W65:W66),"""")";Promedio de duplicados.
+PLANT_Hg-s;AG65;formula;"=IF(OR(AB65="""",H65=""""),"""",IF(AB65<3,""< LCM"",AB65*IF(ISNUMBER(Q65),IF(Q65<1,1/Q65,Q65),IF(ISERROR(FIND(""/"",Q65)),1,VALUE(MID(Q65,FIND(""/"",Q65)+1,20))/VALUE(LEFT(Q65,FIND(""/"",Q65)-1))))/1000*100/H65))";"Resultado en base seca (mg/kg) = promedio (µg/kg)/1000 x dilucion x 100/%base seca (practica del laboratorio OT [retirada]; resuelve el pendiente de base seca). ""< LCM"" si el promedio < 3 µg/kg."
+PLANT_Hg-s;AL65;formula;"=IFERROR(IF(AG65="""","""",IF(AG65=""< LCM"",""N.A."",IF($AL$69="""","""",ROUND(2*$AL$69*AG65,1-INT(LOG10(2*$AL$69*AG65)))))),"""")";U = 2 x u_rel x resultado base seca (k=2, GUM 6.2), 2 cifras significativas. u_rel en AL69.
+PLANT_Hg-s;AP65;formula;"=IF(OR(W65="""",W66=""""),"""",IF(AB65="""","""",IF(AG65=""< LCM"",""N.A."",ABS(W65-W66)/AB65)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-30 %.
+PLANT_Hg-s;Q66;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;H67;entrada;;Diligenciar: porcentaje de solidos (base seca, %) = 100 - % humedad, de PR-09.
+PLANT_Hg-s;Q67;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;AB67;formula;"=IFERROR(AVERAGE(W67:W68),"""")";Promedio de duplicados.
+PLANT_Hg-s;AG67;formula;"=IF(OR(AB67="""",H67=""""),"""",IF(AB67<3,""< LCM"",AB67*IF(ISNUMBER(Q67),IF(Q67<1,1/Q67,Q67),IF(ISERROR(FIND(""/"",Q67)),1,VALUE(MID(Q67,FIND(""/"",Q67)+1,20))/VALUE(LEFT(Q67,FIND(""/"",Q67)-1))))/1000*100/H67))";"Resultado en base seca (mg/kg) = promedio (µg/kg)/1000 x dilucion x 100/%base seca (practica del laboratorio OT [retirada]; resuelve el pendiente de base seca). ""< LCM"" si el promedio < 3 µg/kg."
+PLANT_Hg-s;AL67;formula;"=IFERROR(IF(AG67="""","""",IF(AG67=""< LCM"",""N.A."",IF($AL$69="""","""",ROUND(2*$AL$69*AG67,1-INT(LOG10(2*$AL$69*AG67)))))),"""")";U = 2 x u_rel x resultado base seca (k=2, GUM 6.2), 2 cifras significativas. u_rel en AL69.
+PLANT_Hg-s;AP67;formula;"=IF(OR(W67="""",W68=""""),"""",IF(AB67="""","""",IF(AG67=""< LCM"",""N.A."",ABS(W67-W68)/AB67)))";RPD = |a - b|/promedio (SM 1020 B.12f). Criterio +-30 %.
+PLANT_Hg-s;Q68;entrada;;"Dilucion: ""N.A."" si no se diluyo, ""1/2"" o factor numerico."
+PLANT_Hg-s;AL69;entrada;;u_rel del metodo (k=1). En la OT [retirada] se usaron 10,88 % y 2,85 % sin criterio evidente. PENDIENTE: definir con el laboratorio (puede depender del nivel de concentracion).
+PLANT_Hg-s;B72;entrada;;Diligenciar: observaciones.
+PLANT_Hg-s;P73;entrada;;Nombre y firma del servidor.
+PLANT_Hg-s;AH73;entrada;;Nombre y firma del perito par.
+PLANT_Metales;H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Metales;V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Metales;C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Metales;I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Metales;Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Metales;AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Metales;C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Metales;I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Metales;Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Metales;AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Metales;C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Metales;I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Metales;Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Metales;AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Metales;E23;entrada;;Diligenciar: lote del patrón/estándar.
+PLANT_Metales;I23;entrada;;Diligenciar: lote del patrón/estándar.
+PLANT_Metales;M23;entrada;;Diligenciar: lote del patrón/estándar.
+PLANT_Metales;Q23;entrada;;Diligenciar: lote del patrón/estándar.
+PLANT_Metales;U23;entrada;;Diligenciar: lote del patrón/estándar.
+PLANT_Metales;Y23;entrada;;Diligenciar: lote del patrón/estándar.
+PLANT_Metales;AC23;entrada;;Diligenciar: lote del patrón/estándar.
+PLANT_Metales;AG23;entrada;;Diligenciar: lote del patrón/estándar.
+PLANT_Metales;AK23;entrada;;Diligenciar: lote del patrón/estándar.
+PLANT_Metales;AO23;entrada;;Diligenciar: lote del patrón/estándar.
+PLANT_Metales;E24;entrada;;Diligenciar: fecha de vencimiento del patrón/estándar.
+PLANT_Metales;I24;entrada;;Diligenciar: fecha de vencimiento del patrón/estándar.
+PLANT_Metales;M24;entrada;;Diligenciar: fecha de vencimiento del patrón/estándar.
+PLANT_Metales;Q24;entrada;;Diligenciar: fecha de vencimiento del patrón/estándar.
+PLANT_Metales;U24;entrada;;Diligenciar: fecha de vencimiento del patrón/estándar.
+PLANT_Metales;Y24;entrada;;Diligenciar: fecha de vencimiento del patrón/estándar.
+PLANT_Metales;AC24;entrada;;Diligenciar: fecha de vencimiento del patrón/estándar.
+PLANT_Metales;AG24;entrada;;Diligenciar: fecha de vencimiento del patrón/estándar.
+PLANT_Metales;AK24;entrada;;Diligenciar: fecha de vencimiento del patrón/estándar.
+PLANT_Metales;AO24;entrada;;Diligenciar: fecha de vencimiento del patrón/estándar.
+PLANT_Metales;Q27;formula;"=IF(OR(G27="""",L27=""""),"""",IFERROR(AVERAGE(G27,L27),""""))";PR-10 §5.2 act.11: Promedio BM (As/Cd/Cr).
+PLANT_Metales;AK27;formula;"=IF(OR(AA27="""",AF27=""""),"""",IFERROR(AVERAGE(AA27,AF27),""""))";PR-10 §5.2 act.11: Promedio BM (Fe/Ni/Zn).
+PLANT_Metales;Q28;formula;"=IF(OR(G28="""",L28=""""),"""",IFERROR(AVERAGE(G28,L28),""""))";PR-10 §5.2 act.11: Promedio BM (As/Cd/Cr).
+PLANT_Metales;AK28;formula;"=IF(OR(AA28="""",AF28=""""),"""",IFERROR(AVERAGE(AA28,AF28),""""))";PR-10 §5.2 act.11: Promedio BM (Fe/Ni/Zn).
+PLANT_Metales;Q29;formula;"=IF(OR(G29="""",L29=""""),"""",IFERROR(AVERAGE(G29,L29),""""))";PR-10 §5.2 act.11: Promedio BM (As/Cd/Cr).
+PLANT_Metales;AK29;formula;"=IF(OR(AA29="""",AF29=""""),"""",IFERROR(AVERAGE(AA29,AF29),""""))";PR-10 §5.2 act.11: Promedio BM (Fe/Ni/Zn).
+PLANT_Metales;H33;formula;"=IF(OR(R33="""",Y33=""""),"""",IFERROR(AVERAGE(R33,Y33),""""))";Concentracion medida LCM = promedio Disco1/Disco2. SUPUESTO de lectura del protocolo (PR-10 act.12).
+PLANT_Metales;M33;entrada;;"PENDIENTE CRITICO: PR-10 exige factores de dilucion VE/AE (1000/990 uL) y VD/AD (50/45 mL) que no tienen celda en esta hoja, y no esta confirmado si ""Disco 1/2/3"" ya viene retro-calculado por el equipo o falta aplicarlos. Tampoco hay celda de concentracion teorica para calcular %Recuperacion. Entrada manual hasta resolver con el laboratorio -- ver INSTALACION_Y_USO.md seccion Metales."
+PLANT_Metales;AF33;formula;"=IF(OR(R33="""",Y33=""""),"""",IFERROR(ABS(R33-Y33)/H33,""""))";%RPD entre Disco1/Disco2 LCM. SUPUESTO: convencion estandar, no esta en PR-10.
+PLANT_Metales;AM33;entrada;;PENDIENTE: falta celda de concentracion teorica del LCM para calcular %Recuperacion.
+PLANT_Metales;H34;formula;"=IF(OR(R34="""",Y34=""""),"""",IFERROR(AVERAGE(R34,Y34),""""))";Concentracion medida LCM = promedio Disco1/Disco2. SUPUESTO de lectura del protocolo (PR-10 act.12).
+PLANT_Metales;M34;entrada;;"PENDIENTE CRITICO: PR-10 exige factores de dilucion VE/AE (1000/990 uL) y VD/AD (50/45 mL) que no tienen celda en esta hoja, y no esta confirmado si ""Disco 1/2/3"" ya viene retro-calculado por el equipo o falta aplicarlos. Tampoco hay celda de concentracion teorica para calcular %Recuperacion. Entrada manual hasta resolver con el laboratorio -- ver INSTALACION_Y_USO.md seccion Metales."
+PLANT_Metales;AF34;formula;"=IF(OR(R34="""",Y34=""""),"""",IFERROR(ABS(R34-Y34)/H34,""""))";%RPD entre Disco1/Disco2 LCM. SUPUESTO: convencion estandar, no esta en PR-10.
+PLANT_Metales;AM34;entrada;;PENDIENTE: falta celda de concentracion teorica del LCM para calcular %Recuperacion.
+PLANT_Metales;H35;formula;"=IF(OR(R35="""",Y35=""""),"""",IFERROR(AVERAGE(R35,Y35),""""))";Concentracion medida LCM = promedio Disco1/Disco2. SUPUESTO de lectura del protocolo (PR-10 act.12).
+PLANT_Metales;M35;entrada;;"PENDIENTE CRITICO: PR-10 exige factores de dilucion VE/AE (1000/990 uL) y VD/AD (50/45 mL) que no tienen celda en esta hoja, y no esta confirmado si ""Disco 1/2/3"" ya viene retro-calculado por el equipo o falta aplicarlos. Tampoco hay celda de concentracion teorica para calcular %Recuperacion. Entrada manual hasta resolver con el laboratorio -- ver INSTALACION_Y_USO.md seccion Metales."
+PLANT_Metales;AF35;formula;"=IF(OR(R35="""",Y35=""""),"""",IFERROR(ABS(R35-Y35)/H35,""""))";%RPD entre Disco1/Disco2 LCM. SUPUESTO: convencion estandar, no esta en PR-10.
+PLANT_Metales;AM35;entrada;;PENDIENTE: falta celda de concentracion teorica del LCM para calcular %Recuperacion.
+PLANT_Metales;H36;formula;"=IF(OR(R36="""",Y36=""""),"""",IFERROR(AVERAGE(R36,Y36),""""))";Concentracion medida LCM = promedio Disco1/Disco2. SUPUESTO de lectura del protocolo (PR-10 act.12).
+PLANT_Metales;M36;entrada;;"PENDIENTE CRITICO: PR-10 exige factores de dilucion VE/AE (1000/990 uL) y VD/AD (50/45 mL) que no tienen celda en esta hoja, y no esta confirmado si ""Disco 1/2/3"" ya viene retro-calculado por el equipo o falta aplicarlos. Tampoco hay celda de concentracion teorica para calcular %Recuperacion. Entrada manual hasta resolver con el laboratorio -- ver INSTALACION_Y_USO.md seccion Metales."
+PLANT_Metales;AF36;formula;"=IF(OR(R36="""",Y36=""""),"""",IFERROR(ABS(R36-Y36)/H36,""""))";%RPD entre Disco1/Disco2 LCM. SUPUESTO: convencion estandar, no esta en PR-10.
+PLANT_Metales;AM36;entrada;;PENDIENTE: falta celda de concentracion teorica del LCM para calcular %Recuperacion.
+PLANT_Metales;H37;formula;"=IF(OR(R37="""",Y37=""""),"""",IFERROR(AVERAGE(R37,Y37),""""))";Concentracion medida LCM = promedio Disco1/Disco2. SUPUESTO de lectura del protocolo (PR-10 act.12).
+PLANT_Metales;M37;entrada;;"PENDIENTE CRITICO: PR-10 exige factores de dilucion VE/AE (1000/990 uL) y VD/AD (50/45 mL) que no tienen celda en esta hoja, y no esta confirmado si ""Disco 1/2/3"" ya viene retro-calculado por el equipo o falta aplicarlos. Tampoco hay celda de concentracion teorica para calcular %Recuperacion. Entrada manual hasta resolver con el laboratorio -- ver INSTALACION_Y_USO.md seccion Metales."
+PLANT_Metales;AF37;formula;"=IF(OR(R37="""",Y37=""""),"""",IFERROR(ABS(R37-Y37)/H37,""""))";%RPD entre Disco1/Disco2 LCM. SUPUESTO: convencion estandar, no esta en PR-10.
+PLANT_Metales;AM37;entrada;;PENDIENTE: falta celda de concentracion teorica del LCM para calcular %Recuperacion.
+PLANT_Metales;H38;formula;"=IF(OR(R38="""",Y38=""""),"""",IFERROR(AVERAGE(R38,Y38),""""))";Concentracion medida LCM = promedio Disco1/Disco2. SUPUESTO de lectura del protocolo (PR-10 act.12).
+PLANT_Metales;M38;entrada;;"PENDIENTE CRITICO: PR-10 exige factores de dilucion VE/AE (1000/990 uL) y VD/AD (50/45 mL) que no tienen celda en esta hoja, y no esta confirmado si ""Disco 1/2/3"" ya viene retro-calculado por el equipo o falta aplicarlos. Tampoco hay celda de concentracion teorica para calcular %Recuperacion. Entrada manual hasta resolver con el laboratorio -- ver INSTALACION_Y_USO.md seccion Metales."
+PLANT_Metales;AF38;formula;"=IF(OR(R38="""",Y38=""""),"""",IFERROR(ABS(R38-Y38)/H38,""""))";%RPD entre Disco1/Disco2 LCM. SUPUESTO: convencion estandar, no esta en PR-10.
+PLANT_Metales;AM38;entrada;;PENDIENTE: falta celda de concentracion teorica del LCM para calcular %Recuperacion.
+PLANT_Metales;H43;formula;"=IF(OR(R43="""",Y43=""""),"""",IFERROR(AVERAGE(R43,Y43),""""))";Concentracion medida BFL = promedio Disco1/Disco2.
+PLANT_Metales;M43;entrada;;PENDIENTE CRITICO: ver nota en LCM (fila 33-38) -- mismos factores de dilucion sin celda dedicada.
+PLANT_Metales;AF43;formula;"=IF(OR(R43="""",Y43=""""),"""",IFERROR(ABS(R43-Y43)/H43,""""))";%RPD BFL. SUPUESTO: convencion estandar.
+PLANT_Metales;AM43;entrada;;PENDIENTE: falta celda de concentracion teorica del BFL.
+PLANT_Metales;H44;formula;"=IF(OR(R44="""",Y44=""""),"""",IFERROR(AVERAGE(R44,Y44),""""))";Concentracion medida BFL = promedio Disco1/Disco2.
+PLANT_Metales;M44;entrada;;PENDIENTE CRITICO: ver nota en LCM (fila 33-38) -- mismos factores de dilucion sin celda dedicada.
+PLANT_Metales;AF44;formula;"=IF(OR(R44="""",Y44=""""),"""",IFERROR(ABS(R44-Y44)/H44,""""))";%RPD BFL. SUPUESTO: convencion estandar.
+PLANT_Metales;AM44;entrada;;PENDIENTE: falta celda de concentracion teorica del BFL.
+PLANT_Metales;H45;formula;"=IF(OR(R45="""",Y45=""""),"""",IFERROR(AVERAGE(R45,Y45),""""))";Concentracion medida BFL = promedio Disco1/Disco2.
+PLANT_Metales;M45;entrada;;PENDIENTE CRITICO: ver nota en LCM (fila 33-38) -- mismos factores de dilucion sin celda dedicada.
+PLANT_Metales;AF45;formula;"=IF(OR(R45="""",Y45=""""),"""",IFERROR(ABS(R45-Y45)/H45,""""))";%RPD BFL. SUPUESTO: convencion estandar.
+PLANT_Metales;AM45;entrada;;PENDIENTE: falta celda de concentracion teorica del BFL.
+PLANT_Metales;H46;formula;"=IF(OR(R46="""",Y46=""""),"""",IFERROR(AVERAGE(R46,Y46),""""))";Concentracion medida BFL = promedio Disco1/Disco2.
+PLANT_Metales;M46;entrada;;PENDIENTE CRITICO: ver nota en LCM (fila 33-38) -- mismos factores de dilucion sin celda dedicada.
+PLANT_Metales;AF46;formula;"=IF(OR(R46="""",Y46=""""),"""",IFERROR(ABS(R46-Y46)/H46,""""))";%RPD BFL. SUPUESTO: convencion estandar.
+PLANT_Metales;AM46;entrada;;PENDIENTE: falta celda de concentracion teorica del BFL.
+PLANT_Metales;H47;formula;"=IF(OR(R47="""",Y47=""""),"""",IFERROR(AVERAGE(R47,Y47),""""))";Concentracion medida BFL = promedio Disco1/Disco2.
+PLANT_Metales;M47;entrada;;PENDIENTE CRITICO: ver nota en LCM (fila 33-38) -- mismos factores de dilucion sin celda dedicada.
+PLANT_Metales;AF47;formula;"=IF(OR(R47="""",Y47=""""),"""",IFERROR(ABS(R47-Y47)/H47,""""))";%RPD BFL. SUPUESTO: convencion estandar.
+PLANT_Metales;AM47;entrada;;PENDIENTE: falta celda de concentracion teorica del BFL.
+PLANT_Metales;H48;formula;"=IF(OR(R48="""",Y48=""""),"""",IFERROR(AVERAGE(R48,Y48),""""))";Concentracion medida BFL = promedio Disco1/Disco2.
+PLANT_Metales;M48;entrada;;PENDIENTE CRITICO: ver nota en LCM (fila 33-38) -- mismos factores de dilucion sin celda dedicada.
+PLANT_Metales;AF48;formula;"=IF(OR(R48="""",Y48=""""),"""",IFERROR(ABS(R48-Y48)/H48,""""))";%RPD BFL. SUPUESTO: convencion estandar.
+PLANT_Metales;AM48;entrada;;PENDIENTE: falta celda de concentracion teorica del BFL.
+PLANT_Metales;C52;entrada;;Diligenciar: bandeja.
+PLANT_Metales;H52;entrada;;Diligenciar: posición.
+PLANT_Metales;K52;entrada;;Diligenciar: posición.
+PLANT_Metales;N52;entrada;;Diligenciar: posición.
+PLANT_Metales;Q52;entrada;;Diligenciar: posición.
+PLANT_Metales;T52;entrada;;Diligenciar: posición.
+PLANT_Metales;W52;entrada;;Diligenciar: posición.
+PLANT_Metales;Z52;entrada;;Diligenciar: posición.
+PLANT_Metales;AC52;entrada;;Diligenciar: posición.
+PLANT_Metales;AF52;entrada;;Diligenciar: posición.
+PLANT_Metales;AI52;entrada;;Diligenciar: método.
+PLANT_Metales;H61;entrada;;Diligenciar: numero de OT.
+PLANT_Metales;S61;entrada;;Diligenciar: hora de inicio.
+PLANT_Metales;C65;entrada;;Diligenciar: bandeja(s) del análisis cualitativo/semicuantitativo.
+PLANT_Metales;N65;entrada;;Diligenciar: elementos presentes (análisis cualitativo).
+PLANT_Metales;N66;entrada;;Diligenciar: elementos presentes (continuación).
+PLANT_Metales;C68;entrada;;Diligenciar: resultado del análisis semicuantitativo.
+PLANT_Metales;E73;entrada;;Seleccionar el estándar interno usado: Y, Sc o Ga.
+PLANT_Metales;H73;entrada;;Diligenciar: concentración teórica del estándar interno (µg/L).
+PLANT_Metales;L73;entrada;;PENDIENTE CRITICO: corrección de concentración del E.I. depende de factores de dilución no definidos en PR-10 (ver preguntas al laboratorio). Entrada manual.
+PLANT_Metales;S73;entrada;;Seleccionar el estándar interno usado: Y, Sc o Ga.
+PLANT_Metales;V73;entrada;;Diligenciar: concentración teórica del estándar interno (µg/L).
+PLANT_Metales;Z73;entrada;;PENDIENTE CRITICO: corrección de concentración del E.I. depende de factores de dilución no definidos en PR-10 (ver preguntas al laboratorio). Entrada manual.
+PLANT_Metales;AG73;entrada;;Seleccionar el estándar interno usado: Y, Sc o Ga.
+PLANT_Metales;AJ73;entrada;;Diligenciar: concentración teórica del estándar interno (µg/L).
+PLANT_Metales;AN73;entrada;;PENDIENTE CRITICO: corrección de concentración del E.I. depende de factores de dilución no definidos en PR-10 (ver preguntas al laboratorio). Entrada manual.
+PLANT_Metales;G76;entrada;;Seleccionar el metal.
+PLANT_Metales;AA76;formula;"=IF(OR(I76="""",O76="""",U76=""""),"""",IFERROR(AVERAGE(I76,O76,U76),""""))";PR-10 §5.2 act.10: Promedio Disco1/2/3 de la muestra.
+PLANT_Metales;AG76;entrada;;"PENDIENTE CRITICO (bloqueo principal de esta hoja): PR-10 no confirma si hay que restar BM y aplicar los factores VE/AE*VD/AD (=1000/990*50/45=1,1223) antes de convertir ug/L a mg/L, ni si ""Disco 1/2/3"" ya viene corregido por el equipo. Tampoco existe columna ""Dilucion (mL/mL)"" en esta hoja (a diferencia de Hg-a, Hg-s, DQO, DBO(R), Aniones, que si la tienen) para la dilucion de muestra por conductividad alta. Entrada manual obligatoria hasta que el laboratorio aporte el instructivo del equipo (FGN-MS02-02-IT-12) y confirme el diseno de esta seccion. Ver INSTALACION_Y_USO.md."
+PLANT_Metales;AM76;entrada;;PENDIENTE: PR-10 no da formula de incertidumbre.
+PLANT_Metales;AP76;formula;"=IF(OR(I76="""",O76="""",U76=""""),"""",IFERROR((MAX(I76,O76,U76)-MIN(I76,O76,U76))/AA76,""""))";%RPD entre discos (triplicado). SUPUESTO: convencion generalizada, no esta en PR-10 (criterio <=20%).
+PLANT_Metales;G77;entrada;;Seleccionar el metal.
+PLANT_Metales;AA77;formula;"=IF(OR(I77="""",O77="""",U77=""""),"""",IFERROR(AVERAGE(I77,O77,U77),""""))";PR-10 §5.2 act.10: Promedio Disco1/2/3 de la muestra.
+PLANT_Metales;AG77;entrada;;"PENDIENTE CRITICO (bloqueo principal de esta hoja): PR-10 no confirma si hay que restar BM y aplicar los factores VE/AE*VD/AD (=1000/990*50/45=1,1223) antes de convertir ug/L a mg/L, ni si ""Disco 1/2/3"" ya viene corregido por el equipo. Tampoco existe columna ""Dilucion (mL/mL)"" en esta hoja (a diferencia de Hg-a, Hg-s, DQO, DBO(R), Aniones, que si la tienen) para la dilucion de muestra por conductividad alta. Entrada manual obligatoria hasta que el laboratorio aporte el instructivo del equipo (FGN-MS02-02-IT-12) y confirme el diseno de esta seccion. Ver INSTALACION_Y_USO.md."
+PLANT_Metales;AM77;entrada;;PENDIENTE: PR-10 no da formula de incertidumbre.
+PLANT_Metales;AP77;formula;"=IF(OR(I77="""",O77="""",U77=""""),"""",IFERROR((MAX(I77,O77,U77)-MIN(I77,O77,U77))/AA77,""""))";%RPD entre discos (triplicado). SUPUESTO: convencion generalizada, no esta en PR-10 (criterio <=20%).
+PLANT_Metales;G78;entrada;;Seleccionar el metal.
+PLANT_Metales;AA78;formula;"=IF(OR(I78="""",O78="""",U78=""""),"""",IFERROR(AVERAGE(I78,O78,U78),""""))";PR-10 §5.2 act.10: Promedio Disco1/2/3 de la muestra.
+PLANT_Metales;AG78;entrada;;"PENDIENTE CRITICO (bloqueo principal de esta hoja): PR-10 no confirma si hay que restar BM y aplicar los factores VE/AE*VD/AD (=1000/990*50/45=1,1223) antes de convertir ug/L a mg/L, ni si ""Disco 1/2/3"" ya viene corregido por el equipo. Tampoco existe columna ""Dilucion (mL/mL)"" en esta hoja (a diferencia de Hg-a, Hg-s, DQO, DBO(R), Aniones, que si la tienen) para la dilucion de muestra por conductividad alta. Entrada manual obligatoria hasta que el laboratorio aporte el instructivo del equipo (FGN-MS02-02-IT-12) y confirme el diseno de esta seccion. Ver INSTALACION_Y_USO.md."
+PLANT_Metales;AM78;entrada;;PENDIENTE: PR-10 no da formula de incertidumbre.
+PLANT_Metales;AP78;formula;"=IF(OR(I78="""",O78="""",U78=""""),"""",IFERROR((MAX(I78,O78,U78)-MIN(I78,O78,U78))/AA78,""""))";%RPD entre discos (triplicado). SUPUESTO: convencion generalizada, no esta en PR-10 (criterio <=20%).
+PLANT_Metales;G79;entrada;;Seleccionar el metal.
+PLANT_Metales;AA79;formula;"=IF(OR(I79="""",O79="""",U79=""""),"""",IFERROR(AVERAGE(I79,O79,U79),""""))";PR-10 §5.2 act.10: Promedio Disco1/2/3 de la muestra.
+PLANT_Metales;AG79;entrada;;"PENDIENTE CRITICO (bloqueo principal de esta hoja): PR-10 no confirma si hay que restar BM y aplicar los factores VE/AE*VD/AD (=1000/990*50/45=1,1223) antes de convertir ug/L a mg/L, ni si ""Disco 1/2/3"" ya viene corregido por el equipo. Tampoco existe columna ""Dilucion (mL/mL)"" en esta hoja (a diferencia de Hg-a, Hg-s, DQO, DBO(R), Aniones, que si la tienen) para la dilucion de muestra por conductividad alta. Entrada manual obligatoria hasta que el laboratorio aporte el instructivo del equipo (FGN-MS02-02-IT-12) y confirme el diseno de esta seccion. Ver INSTALACION_Y_USO.md."
+PLANT_Metales;AM79;entrada;;PENDIENTE: PR-10 no da formula de incertidumbre.
+PLANT_Metales;AP79;formula;"=IF(OR(I79="""",O79="""",U79=""""),"""",IFERROR((MAX(I79,O79,U79)-MIN(I79,O79,U79))/AA79,""""))";%RPD entre discos (triplicado). SUPUESTO: convencion generalizada, no esta en PR-10 (criterio <=20%).
+PLANT_Metales;G80;entrada;;Seleccionar el metal.
+PLANT_Metales;AA80;formula;"=IF(OR(I80="""",O80="""",U80=""""),"""",IFERROR(AVERAGE(I80,O80,U80),""""))";PR-10 §5.2 act.10: Promedio Disco1/2/3 de la muestra.
+PLANT_Metales;AG80;entrada;;"PENDIENTE CRITICO (bloqueo principal de esta hoja): PR-10 no confirma si hay que restar BM y aplicar los factores VE/AE*VD/AD (=1000/990*50/45=1,1223) antes de convertir ug/L a mg/L, ni si ""Disco 1/2/3"" ya viene corregido por el equipo. Tampoco existe columna ""Dilucion (mL/mL)"" en esta hoja (a diferencia de Hg-a, Hg-s, DQO, DBO(R), Aniones, que si la tienen) para la dilucion de muestra por conductividad alta. Entrada manual obligatoria hasta que el laboratorio aporte el instructivo del equipo (FGN-MS02-02-IT-12) y confirme el diseno de esta seccion. Ver INSTALACION_Y_USO.md."
+PLANT_Metales;AM80;entrada;;PENDIENTE: PR-10 no da formula de incertidumbre.
+PLANT_Metales;AP80;formula;"=IF(OR(I80="""",O80="""",U80=""""),"""",IFERROR((MAX(I80,O80,U80)-MIN(I80,O80,U80))/AA80,""""))";%RPD entre discos (triplicado). SUPUESTO: convencion generalizada, no esta en PR-10 (criterio <=20%).
+PLANT_Metales;G81;entrada;;Seleccionar el metal.
+PLANT_Metales;AA81;formula;"=IF(OR(I81="""",O81="""",U81=""""),"""",IFERROR(AVERAGE(I81,O81,U81),""""))";PR-10 §5.2 act.10: Promedio Disco1/2/3 de la muestra.
+PLANT_Metales;AG81;entrada;;"PENDIENTE CRITICO (bloqueo principal de esta hoja): PR-10 no confirma si hay que restar BM y aplicar los factores VE/AE*VD/AD (=1000/990*50/45=1,1223) antes de convertir ug/L a mg/L, ni si ""Disco 1/2/3"" ya viene corregido por el equipo. Tampoco existe columna ""Dilucion (mL/mL)"" en esta hoja (a diferencia de Hg-a, Hg-s, DQO, DBO(R), Aniones, que si la tienen) para la dilucion de muestra por conductividad alta. Entrada manual obligatoria hasta que el laboratorio aporte el instructivo del equipo (FGN-MS02-02-IT-12) y confirme el diseno de esta seccion. Ver INSTALACION_Y_USO.md."
+PLANT_Metales;AM81;entrada;;PENDIENTE: PR-10 no da formula de incertidumbre.
+PLANT_Metales;AP81;formula;"=IF(OR(I81="""",O81="""",U81=""""),"""",IFERROR((MAX(I81,O81,U81)-MIN(I81,O81,U81))/AA81,""""))";%RPD entre discos (triplicado). SUPUESTO: convencion generalizada, no esta en PR-10 (criterio <=20%).
+PLANT_Metales;C85;entrada;;Diligenciar: bandeja.
+PLANT_Metales;H85;entrada;;Diligenciar: posición.
+PLANT_Metales;K85;entrada;;Diligenciar: posición.
+PLANT_Metales;N85;entrada;;Diligenciar: posición.
+PLANT_Metales;Q85;entrada;;Diligenciar: posición.
+PLANT_Metales;T85;entrada;;Diligenciar: posición.
+PLANT_Metales;W85;entrada;;Diligenciar: posición.
+PLANT_Metales;Z85;entrada;;Diligenciar: posición.
+PLANT_Metales;AC85;entrada;;Diligenciar: posición.
+PLANT_Metales;AF85;entrada;;Diligenciar: posición.
+PLANT_Metales;AI85;entrada;;Diligenciar: método.
+PLANT_Metales;C86;entrada;;Diligenciar: bandeja.
+PLANT_Metales;H86;entrada;;Diligenciar: posición.
+PLANT_Metales;K86;entrada;;Diligenciar: posición.
+PLANT_Metales;N86;entrada;;Diligenciar: posición.
+PLANT_Metales;Q86;entrada;;Diligenciar: posición.
+PLANT_Metales;T86;entrada;;Diligenciar: posición.
+PLANT_Metales;W86;entrada;;Diligenciar: posición.
+PLANT_Metales;Z86;entrada;;Diligenciar: posición.
+PLANT_Metales;AC86;entrada;;Diligenciar: posición.
+PLANT_Metales;AF86;entrada;;Diligenciar: posición.
+PLANT_Metales;AI86;entrada;;Diligenciar: método.
+PLANT_Metales;B89;entrada;;Diligenciar: observaciones.
+PLANT_Metales;P91;entrada;;Nombre y firma del servidor.
+PLANT_Metales;AH91;entrada;;Nombre y firma del perito par.
+PLANT_NK;H7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_NK;V7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_NK;C13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_NK;I13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_NK;Y13;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_NK;AE13;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_NK;C14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_NK;I14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_NK;Y14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_NK;AE14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_NK;C15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_NK;I15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_NK;Y15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_NK;AE15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_NK;C16;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_NK;I16;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_NK;Y16;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_NK;AE16;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_NK;P20;entrada;;Diligenciar: pendiente de pH obtenida en la comprobación trazable.
+PLANT_NK;AJ20;entrada;;Diligenciar: concentración teórica del BFL (mg NH3-N/L). Usada en el % de recuperación (AO31).
+PLANT_NK;M21;entrada;;Diligenciar: resultado de la comprobación intermedia de pH.
+PLANT_NK;N22;entrada;;"Entrada manual: escribir SOLO el valor numerico (celda de rotulo+relleno en la plantilla original). W22=""Y"" de correccion de bureta -- PENDIENTE forma exacta, ver comentario en V25."
+PLANT_NK;AB22;entrada;;Diligenciar: identificación de la bureta.
+PLANT_NK;AK22;entrada;;"Entrada manual: escribir SOLO el valor numerico (celda de rotulo+relleno en la plantilla original). W22=""Y"" de correccion de bureta -- PENDIENTE forma exacta, ver comentario en V25."
+PLANT_NK;V25;formula;"=IF(OR(P25="""",$AK$22=""""),"""",IFERROR(P25*$AK$22,""""))";PR-21 §5.2 paso 3: correccion volumen bureta segun certificado (Y=W22). PENDIENTE: forma exacta (multiplicativa) es un supuesto, PR-21 remite al certificado sin dar ecuacion.
+PLANT_NK;AB25;formula;"=IF(OR($N$22="""",J25=""""),"""",IFERROR(($N$22*J25)/(53*V25),""""))";PR-21 §5.3 formula 1: Normalidad = (A*B)/(53*C). A=g/L Na2CO3(D22), B=alicuota(J25), C=vol.corregido(V25).
+PLANT_NK;V26;formula;"=IF(OR(P26="""",$AK$22=""""),"""",IFERROR(P26*$AK$22,""""))";idem replica 2.
+PLANT_NK;AB26;formula;"=IF(OR($N$22="""",J26=""""),"""",IFERROR(($N$22*J26)/(53*V26),""""))";idem replica 2.
+PLANT_NK;AJ26;formula;"=IFERROR(AVERAGE(AB25:AB26),"""")";Normalidad final (promedio duplicado).
+PLANT_NK;V27;formula;"=IF(OR(P27="""",$AK$22=""""),"""",IFERROR(P27*$AK$22,""""))";Vol. H2SO4 corregido BM replica 1.
+PLANT_NK;AB27;formula;"=IF(OR(J27=""""),"""",IFERROR(V27*$AJ$26*14*1000/J27,""""))";PR-21 §5.3 formula 2: NK(mg NH3-N/L)=(A-B)*N*14*1000/V. BM (B=0, es el propio blanco).
+PLANT_NK;V28;formula;"=IF(OR(P28="""",$AK$22=""""),"""",IFERROR(P28*$AK$22,""""))";Vol. H2SO4 corregido BM replica 2.
+PLANT_NK;AB28;formula;"=IF(OR(J28=""""),"""",IFERROR(V28*$AJ$26*14*1000/J28,""""))";idem replica 2.
+PLANT_NK;S31;formula;"=IF(OR(M31="""",$AK$22=""""),"""",IFERROR(M31*$AK$22,""""))";Vol. H2SO4 corregido BFL replica 1.
+PLANT_NK;Y31;formula;"=IF(OR(I31=""""),"""",IFERROR(S31*$AJ$26*14*1000/I31,""""))";PR-21 Sec.5.3 formula 2: NK(mg NH3-N/L)=(A-B)*N*14*1000/V con B=0 (valor bruto del BFL, antes de restar el BM).
+PLANT_NK;AD31;formula;"=IF(OR(I31=""""),"""",IFERROR((S31-AVERAGE($V$27:$V$28))*$AJ$26*14*1000/I31,""""))";PR-21 §5.3 formula 2: BFL-BM.
+PLANT_NK;AJ31;formula;"=IFERROR(AVERAGE(AD31:AD32),"""")";Promedio BFL.
+PLANT_NK;AO31;formula;"=IF(OR($AJ$20=""""),"""",IFERROR(AJ31/$AJ$20,""""))";% Recuperacion BFL = BFL medido / concentracion teorica BFL (celda de entrada en fila 20). SUPUESTO: convencion estandar, confirmar criterio con FGN-MS02-02-P-02.
+PLANT_NK;S32;formula;"=IF(OR(M32="""",$AK$22=""""),"""",IFERROR(M32*$AK$22,""""))";Vol. H2SO4 corregido BFL replica 2.
+PLANT_NK;Y32;formula;"=IF(OR(I32=""""),"""",IFERROR(S32*$AJ$26*14*1000/I32,""""))";PR-21 Sec.5.3 formula 2: NK(mg NH3-N/L)=(A-B)*N*14*1000/V con B=0 (valor bruto del BFL, antes de restar el BM).
+PLANT_NK;AD32;formula;"=IF(OR(I32=""""),"""",IFERROR((S32-AVERAGE($V$27:$V$28))*$AJ$26*14*1000/I32,""""))";idem replica 2.
+PLANT_NK;Y35;formula;"=IF(OR(T35="""",$AK$22=""""),"""",IFERROR(T35*$AK$22,""""))";Vol. H2SO4 corregido MFL replica 1.
+PLANT_NK;AD35;formula;"=IF(OR(Q35=""""),"""",IFERROR(Y35*$AJ$26*14*1000/Q35,""""))";MFL bruto replica 1.
+PLANT_NK;AI35;formula;"=IF(OR(Q35=""""),"""",IFERROR((Y35-AVERAGE($V$27:$V$28))*$AJ$26*14*1000/Q35,""""))";MFL-BM replica 1.
+PLANT_NK;AM35;formula;"=IFERROR(AVERAGE(AI35:AI36),"""")";Promedio MFL.
+PLANT_NK;AQ35;formula;"=IF(OR(H35="""",L35=""""),"""",IFERROR((AM35-H35)/L35,""""))";% Recuperacion MFL=(MFL-conc.matriz)/conc.adicionada.
+PLANT_NK;Y36;formula;"=IF(OR(T36="""",$AK$22=""""),"""",IFERROR(T36*$AK$22,""""))";Vol. H2SO4 corregido MFL replica 2.
+PLANT_NK;AD36;formula;"=IF(OR(Q36=""""),"""",IFERROR(Y36*$AJ$26*14*1000/Q36,""""))";MFL bruto replica 2.
+PLANT_NK;AI36;formula;"=IF(OR(Q36=""""),"""",IFERROR((Y36-AVERAGE($V$27:$V$28))*$AJ$26*14*1000/Q36,""""))";MFL-BM replica 2.
+PLANT_NK;H40;entrada;;Diligenciar: número de OT.
+PLANT_NK;Y40;entrada;;Diligenciar: hora de inicio.
+PLANT_NK;Q43;formula;"=IF(OR(K43="""",$AK$22=""""),"""",IFERROR(K43*$AK$22,""""))";Vol. H2SO4 corregido muestra.
+PLANT_NK;W43;formula;"=IF(OR(G43=""""),"""",IFERROR(Q43*$AJ$26*14*1000/G43,""""))";PR-21 Sec.5.3 formula 2 con B=0: NK bruto de la muestra (antes de restar el BM).
+PLANT_NK;AB43;formula;"=IF(OR(G43=""""),"""",IFERROR((Q43-AVERAGE($V$27:$V$28))*$AJ$26*14*1000/G43,""""))";PR-21 §5.3 formula 2: NK-BM muestra.
+PLANT_NK;AG43;formula;"=IFERROR(AVERAGE(AB43:AB44),"""")";Promedio (resultado reportado).
+PLANT_NK;AL43;entrada;;PENDIENTE: PR-21 §5.5 no da formula de incertidumbre combinada. Entrada manual.
+PLANT_NK;AP43;formula;"=IFERROR(ABS(AB43-AB44)/AG43,"""")";"%RPD. SUPUESTO: convencion estandar, PR-21 solo menciona ""calcular %RPD"" sin formula."
+PLANT_NK;Q44;formula;"=IF(OR(K44="""",$AK$22=""""),"""",IFERROR(K44*$AK$22,""""))";idem replica 2.
+PLANT_NK;W44;formula;"=IF(OR(G44=""""),"""",IFERROR(Q44*$AJ$26*14*1000/G44,""""))";PR-21 Sec.5.3 formula 2 con B=0: NK bruto de la muestra (antes de restar el BM).
+PLANT_NK;AB44;formula;"=IF(OR(G44=""""),"""",IFERROR((Q44-AVERAGE($V$27:$V$28))*$AJ$26*14*1000/G44,""""))";idem replica 2.
+PLANT_NK;Q45;formula;"=IF(OR(K45="""",$AK$22=""""),"""",IFERROR(K45*$AK$22,""""))";Vol. H2SO4 corregido muestra.
+PLANT_NK;W45;formula;"=IF(OR(G45=""""),"""",IFERROR(Q45*$AJ$26*14*1000/G45,""""))";PR-21 Sec.5.3 formula 2 con B=0: NK bruto de la muestra (antes de restar el BM).
+PLANT_NK;AB45;formula;"=IF(OR(G45=""""),"""",IFERROR((Q45-AVERAGE($V$27:$V$28))*$AJ$26*14*1000/G45,""""))";PR-21 §5.3 formula 2: NK-BM muestra.
+PLANT_NK;AG45;formula;"=IFERROR(AVERAGE(AB45:AB46),"""")";Promedio (resultado reportado).
+PLANT_NK;AL45;entrada;;PENDIENTE: PR-21 §5.5 no da formula de incertidumbre combinada. Entrada manual.
+PLANT_NK;AP45;formula;"=IFERROR(ABS(AB45-AB46)/AG45,"""")";"%RPD. SUPUESTO: convencion estandar, PR-21 solo menciona ""calcular %RPD"" sin formula."
+PLANT_NK;Q46;formula;"=IF(OR(K46="""",$AK$22=""""),"""",IFERROR(K46*$AK$22,""""))";idem replica 2.
+PLANT_NK;W46;formula;"=IF(OR(G46=""""),"""",IFERROR(Q46*$AJ$26*14*1000/G46,""""))";PR-21 Sec.5.3 formula 2 con B=0: NK bruto de la muestra (antes de restar el BM).
+PLANT_NK;AB46;formula;"=IF(OR(G46=""""),"""",IFERROR((Q46-AVERAGE($V$27:$V$28))*$AJ$26*14*1000/G46,""""))";idem replica 2.
+PLANT_NK;Q47;formula;"=IF(OR(K47="""",$AK$22=""""),"""",IFERROR(K47*$AK$22,""""))";Vol. H2SO4 corregido muestra.
+PLANT_NK;W47;formula;"=IF(OR(G47=""""),"""",IFERROR(Q47*$AJ$26*14*1000/G47,""""))";PR-21 Sec.5.3 formula 2 con B=0: NK bruto de la muestra (antes de restar el BM).
+PLANT_NK;AB47;formula;"=IF(OR(G47=""""),"""",IFERROR((Q47-AVERAGE($V$27:$V$28))*$AJ$26*14*1000/G47,""""))";PR-21 §5.3 formula 2: NK-BM muestra.
+PLANT_NK;AG47;formula;"=IFERROR(AVERAGE(AB47:AB48),"""")";Promedio (resultado reportado).
+PLANT_NK;AL47;entrada;;PENDIENTE: PR-21 §5.5 no da formula de incertidumbre combinada. Entrada manual.
+PLANT_NK;AP47;formula;"=IFERROR(ABS(AB47-AB48)/AG47,"""")";"%RPD. SUPUESTO: convencion estandar, PR-21 solo menciona ""calcular %RPD"" sin formula."
+PLANT_NK;Q48;formula;"=IF(OR(K48="""",$AK$22=""""),"""",IFERROR(K48*$AK$22,""""))";idem replica 2.
+PLANT_NK;W48;formula;"=IF(OR(G48=""""),"""",IFERROR(Q48*$AJ$26*14*1000/G48,""""))";PR-21 Sec.5.3 formula 2 con B=0: NK bruto de la muestra (antes de restar el BM).
+PLANT_NK;AB48;formula;"=IF(OR(G48=""""),"""",IFERROR((Q48-AVERAGE($V$27:$V$28))*$AJ$26*14*1000/G48,""""))";idem replica 2.
+PLANT_NK;B51;entrada;;Diligenciar: observaciones.
+PLANT_NK;P52;entrada;;Nombre y firma del servidor.
+PLANT_NK;AH52;entrada;;Nombre y firma del perito par.
+PLANT_Sólidos;N7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Sólidos;AP7;entrada;;Entrada manual: fecha en formato AAAA-MM-DD (ver indicacion gris debajo).
+PLANT_Sólidos;BS8;entrada;;Marcar con X el ensayo realizado (SDT/SST/STT).
+PLANT_Sólidos;BZ8;entrada;;Marcar con X el ensayo realizado (SDT/SST/STT).
+PLANT_Sólidos;CG8;entrada;;Marcar con X el ensayo realizado (SDT/SST/STT).
+PLANT_Sólidos;D14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Sólidos;P14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Sólidos;AV14;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Sólidos;BH14;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Sólidos;D15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Sólidos;P15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Sólidos;AV15;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Sólidos;BH15;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Sólidos;D16;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Sólidos;P16;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Sólidos;AV16;entrada;;Diligenciar: hoja de vida del equipo/instrumento utilizado.
+PLANT_Sólidos;BH16;entrada;;Diligenciar: nombre del instrumento utilizado.
+PLANT_Sólidos;BK21;formula;"=IF(OR(AW21="""",AI21=""""),"""",IFERROR(ABS(AW21-AI21),""""))";PR-01 §5.1.2/5.2.2/5.3.2: control de peso constante BM, |Masa2-Masa1| (criterio <0,5 mg).
+PLANT_Sólidos;BY21;formula;"=IF(OR(AW21="""",K21="""",W21=""""),"""",IFERROR(1000*(AW21-K21)/W21,""""))";PR-01 §5.1.3/5.2.3/5.3.3: Solidos (mg/L)=1000*(A-B)/C. A=Masa2+residuo (AW21), B=Masa0 (K21), C=alicuota mL (W21). BM.
+PLANT_Sólidos;AA24;formula;"=IF(OR(Q23="""",Q24=""""),"""",IFERROR(Q23+Q24,""""))";"Masa total BFL = NaCl + Celulosa. SUPUESTO: PR-01 no define ""Masa total"" literalmente, es suma directa de los reactivos pesados."
+PLANT_Sólidos;AY24;formula;"=IF(OR(AM24=""""),"""",IFERROR(1000*AA24/AM24,""""))";Concentracion teorica BFL = 1000*Masa total/Volumen final. SUPUESTO: inferido por analogia con la formula general.
+PLANT_Sólidos;BF27;formula;"=IF(OR(AH27="""",V27=""""),"""",IFERROR(IF(AT27<>"""",ABS(AT27-AH27),ABS(AH27-V27)),""""))";PR-01: control de peso constante (<0,5 mg), usa 3a pesada si existe.
+PLANT_Sólidos;BL27;formula;"=IF(OR(AH27="""",F27="""",R27=""""),"""",IFERROR(1000*(IF(AT27<>"""",AT27,AH27)-F27)/R27,""""))";PR-01 §5.1.3/5.2.3/5.3.3: Solidos BFL = 1000*(ultima masa valida-Masa0)/alicuota.
+PLANT_Sólidos;BT27;formula;"=IFERROR(AVERAGE(BL27,BL28),"""")";Promedio BFL duplicado.
+PLANT_Sólidos;CC27;formula;"=IFERROR(BT27/AY24,"""")";% recuperacion BFL. SUPUESTO: convencion estandar, PR-01 no da ecuacion (criterio 80-120%, LC 50-150%).
+PLANT_Sólidos;BF28;formula;"=IF(OR(AH28="""",V28=""""),"""",IFERROR(IF(AT28<>"""",ABS(AT28-AH28),ABS(AH28-V28)),""""))";PR-01: control de peso constante (<0,5 mg), usa 3a pesada si existe.
+PLANT_Sólidos;BL28;formula;"=IF(OR(AH28="""",F28="""",R28=""""),"""",IFERROR(1000*(IF(AT28<>"""",AT28,AH28)-F28)/R28,""""))";PR-01 §5.1.3/5.2.3/5.3.3: Solidos BFL = 1000*(ultima masa valida-Masa0)/alicuota.
+PLANT_Sólidos;M32;entrada;;Diligenciar: numero de OT.
+PLANT_Sólidos;AP32;entrada;;Diligenciar: hora de inicio.
+PLANT_Sólidos;BI35;formula;"=IF(OR(AM35="""",AB35=""""),"""",IFERROR(IF(AX35<>"""",ABS(AX35-AM35),ABS(AM35-AB35)),""""))";PR-01: control de peso constante muestra.
+PLANT_Sólidos;BN35;formula;"=IF(OR(AM35="""",M35="""",X35=""""),"""",IFERROR(1000*(IF(AX35<>"""",AX35,AM35)-M35)/X35,""""))";PR-01 §5.1.3/5.2.3/5.3.3: concentracion muestra.
+PLANT_Sólidos;BU35;formula;"=IFERROR(AVERAGE(BN35,BN36),"""")";Promedio del duplicado.
+PLANT_Sólidos;CB35;entrada;;PENDIENTE: PR-01 §5.5 solo da fuentes cualitativas de incertidumbre. Entrada manual.
+PLANT_Sólidos;CG35;formula;"=IFERROR(ABS(BN35-BN36)/AVERAGE(BN35,BN36),"""")";%RPD. SUPUESTO: convencion estandar, PR-01 no da formula (criterio <=20%).
+PLANT_Sólidos;BI36;formula;"=IF(OR(AM36="""",AB36=""""),"""",IFERROR(IF(AX36<>"""",ABS(AX36-AM36),ABS(AM36-AB36)),""""))";PR-01: control de peso constante muestra replica 2.
+PLANT_Sólidos;BN36;formula;"=IF(OR(AM36="""",M36="""",X36=""""),"""",IFERROR(1000*(IF(AX36<>"""",AX36,AM36)-M36)/X36,""""))";PR-01: concentracion muestra replica 2.
+PLANT_Sólidos;BI37;formula;"=IF(OR(AM37="""",AB37=""""),"""",IFERROR(IF(AX37<>"""",ABS(AX37-AM37),ABS(AM37-AB37)),""""))";PR-01: control de peso constante muestra.
+PLANT_Sólidos;BN37;formula;"=IF(OR(AM37="""",M37="""",X37=""""),"""",IFERROR(1000*(IF(AX37<>"""",AX37,AM37)-M37)/X37,""""))";PR-01 §5.1.3/5.2.3/5.3.3: concentracion muestra.
+PLANT_Sólidos;BU37;formula;"=IFERROR(AVERAGE(BN37,BN38),"""")";Promedio del duplicado.
+PLANT_Sólidos;CB37;entrada;;PENDIENTE: PR-01 §5.5 solo da fuentes cualitativas de incertidumbre. Entrada manual.
+PLANT_Sólidos;CG37;formula;"=IFERROR(ABS(BN37-BN38)/AVERAGE(BN37,BN38),"""")";%RPD. SUPUESTO: convencion estandar, PR-01 no da formula (criterio <=20%).
+PLANT_Sólidos;BI38;formula;"=IF(OR(AM38="""",AB38=""""),"""",IFERROR(IF(AX38<>"""",ABS(AX38-AM38),ABS(AM38-AB38)),""""))";PR-01: control de peso constante muestra replica 2.
+PLANT_Sólidos;BN38;formula;"=IF(OR(AM38="""",M38="""",X38=""""),"""",IFERROR(1000*(IF(AX38<>"""",AX38,AM38)-M38)/X38,""""))";PR-01: concentracion muestra replica 2.
+PLANT_Sólidos;BI39;formula;"=IF(OR(AM39="""",AB39=""""),"""",IFERROR(IF(AX39<>"""",ABS(AX39-AM39),ABS(AM39-AB39)),""""))";PR-01: control de peso constante muestra.
+PLANT_Sólidos;BN39;formula;"=IF(OR(AM39="""",M39="""",X39=""""),"""",IFERROR(1000*(IF(AX39<>"""",AX39,AM39)-M39)/X39,""""))";PR-01 §5.1.3/5.2.3/5.3.3: concentracion muestra.
+PLANT_Sólidos;BU39;formula;"=IFERROR(AVERAGE(BN39,BN40),"""")";Promedio del duplicado.
+PLANT_Sólidos;CB39;entrada;;PENDIENTE: PR-01 §5.5 solo da fuentes cualitativas de incertidumbre. Entrada manual.
+PLANT_Sólidos;CG39;formula;"=IFERROR(ABS(BN39-BN40)/AVERAGE(BN39,BN40),"""")";%RPD. SUPUESTO: convencion estandar, PR-01 no da formula (criterio <=20%).
+PLANT_Sólidos;BI40;formula;"=IF(OR(AM40="""",AB40=""""),"""",IFERROR(IF(AX40<>"""",ABS(AX40-AM40),ABS(AM40-AB40)),""""))";PR-01: control de peso constante muestra replica 2.
+PLANT_Sólidos;BN40;formula;"=IF(OR(AM40="""",M40="""",X40=""""),"""",IFERROR(1000*(IF(AX40<>"""",AX40,AM40)-M40)/X40,""""))";PR-01: concentracion muestra replica 2.
+PLANT_Sólidos;BI41;formula;"=IF(OR(AM41="""",AB41=""""),"""",IFERROR(IF(AX41<>"""",ABS(AX41-AM41),ABS(AM41-AB41)),""""))";PR-01: control de peso constante muestra.
+PLANT_Sólidos;BN41;formula;"=IF(OR(AM41="""",M41="""",X41=""""),"""",IFERROR(1000*(IF(AX41<>"""",AX41,AM41)-M41)/X41,""""))";PR-01 §5.1.3/5.2.3/5.3.3: concentracion muestra.
+PLANT_Sólidos;BU41;formula;"=IFERROR(AVERAGE(BN41,BN42),"""")";Promedio del duplicado.
+PLANT_Sólidos;CB41;entrada;;PENDIENTE: PR-01 §5.5 solo da fuentes cualitativas de incertidumbre. Entrada manual.
+PLANT_Sólidos;CG41;formula;"=IFERROR(ABS(BN41-BN42)/AVERAGE(BN41,BN42),"""")";%RPD. SUPUESTO: convencion estandar, PR-01 no da formula (criterio <=20%).
+PLANT_Sólidos;BI42;formula;"=IF(OR(AM42="""",AB42=""""),"""",IFERROR(IF(AX42<>"""",ABS(AX42-AM42),ABS(AM42-AB42)),""""))";PR-01: control de peso constante muestra replica 2.
+PLANT_Sólidos;BN42;formula;"=IF(OR(AM42="""",M42="""",X42=""""),"""",IFERROR(1000*(IF(AX42<>"""",AX42,AM42)-M42)/X42,""""))";PR-01: concentracion muestra replica 2.
+PLANT_Sólidos;BI43;formula;"=IF(OR(AM43="""",AB43=""""),"""",IFERROR(IF(AX43<>"""",ABS(AX43-AM43),ABS(AM43-AB43)),""""))";PR-01: control de peso constante muestra.
+PLANT_Sólidos;BN43;formula;"=IF(OR(AM43="""",M43="""",X43=""""),"""",IFERROR(1000*(IF(AX43<>"""",AX43,AM43)-M43)/X43,""""))";PR-01 §5.1.3/5.2.3/5.3.3: concentracion muestra.
+PLANT_Sólidos;BU43;formula;"=IFERROR(AVERAGE(BN43,BN44),"""")";Promedio del duplicado.
+PLANT_Sólidos;CB43;entrada;;PENDIENTE: PR-01 §5.5 solo da fuentes cualitativas de incertidumbre. Entrada manual.
+PLANT_Sólidos;CG43;formula;"=IFERROR(ABS(BN43-BN44)/AVERAGE(BN43,BN44),"""")";%RPD. SUPUESTO: convencion estandar, PR-01 no da formula (criterio <=20%).
+PLANT_Sólidos;BI44;formula;"=IF(OR(AM44="""",AB44=""""),"""",IFERROR(IF(AX44<>"""",ABS(AX44-AM44),ABS(AM44-AB44)),""""))";PR-01: control de peso constante muestra replica 2.
+PLANT_Sólidos;BN44;formula;"=IF(OR(AM44="""",M44="""",X44=""""),"""",IFERROR(1000*(IF(AX44<>"""",AX44,AM44)-M44)/X44,""""))";PR-01: concentracion muestra replica 2.
+PLANT_Sólidos;B47;entrada;;Diligenciar: observaciones.
+PLANT_Sólidos;AD48;entrada;;Nombre y firma del servidor.
+PLANT_Sólidos;BN48;entrada;;Nombre y firma del perito par.

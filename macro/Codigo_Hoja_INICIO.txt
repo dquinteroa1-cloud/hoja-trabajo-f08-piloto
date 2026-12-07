@@ -1,0 +1,33 @@
+' =====================================================================
+' Codigo de EVENTO para la hoja INICIO (no es un modulo estandar).
+'
+' COMO INSTALARLO (distinto de importar un .bas):
+'   1. Alt+F11 para abrir el editor de VBA.
+'   2. En el panel izquierdo (Explorador de proyectos), busque
+'      "Hoja1 (INICIO)" o "INICIO" bajo "Microsoft Excel Objetos".
+'   3. Doble clic sobre esa hoja para abrir su modulo de codigo
+'      (estara vacio).
+'   4. Copie y pegue TODO el codigo de abajo dentro de ese modulo.
+'   5. Alt+Q para cerrar el editor, y guarde como .xlsm.
+'
+' Con esto, al ELEGIR un ensayo en la lista desplegable de la celda C7
+' la hoja "HOJA DE TRABAJO" se regenera automaticamente -- no hace falta
+' dibujar ni asignar ningun boton.
+' =====================================================================
+
+Private Sub Worksheet_Change(ByVal Target As Range)
+    ' Se dispara automaticamente cuando cambia el contenido de la hoja INICIO.
+    If Not Intersect(Target, Me.Range("C7")) Is Nothing Then
+        If Me.Range("C7").Value <> "" Then
+            Application.EnableEvents = False
+            On Error GoTo CleanFail
+            Call RegenerarHoja
+            On Error GoTo 0
+            Application.EnableEvents = True
+        End If
+    End If
+    Exit Sub
+CleanFail:
+    Application.EnableEvents = True
+    MsgBox "Error al generar automaticamente: " & Err.Number & " - " & Err.Description, vbCritical
+End Sub
