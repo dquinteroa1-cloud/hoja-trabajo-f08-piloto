@@ -6,7 +6,7 @@
 
 Es un libro de Excel con macro (VBA). En la hoja INICIO se elige el ensayo en la celda C7, y la macro arma la HOJA DE TRABAJO con las fórmulas, protege las celdas calculadas y deja libres las de dato. Las celdas grises son para el dato del analista. Las amarillas también son de dato, pero tienen una fórmula o convención sin confirmar.
 
-- **Descarga del libro:** sección *Releases*, archivo `HojaTrabajo_F08_V14_piloto.xlsm` (SHA-256 `567ba996dbcc0998f21b839b372b5af80f019afe84c837de89a420e336630512`). Verifique el hash antes de usarlo.
+- **Descarga del libro:** [`descarga/HojaTrabajo_F08_V14_piloto.xlsm`](descarga/HojaTrabajo_F08_V14_piloto.xlsm) (botón «Download raw file») (SHA-256 `567ba996dbcc0998f21b839b372b5af80f019afe84c837de89a420e336630512`). Verifique el hash antes de usarlo.
 - **Instalación y uso:** [INSTRUCTIVO_V14.md](INSTRUCTIVO_V14.md).
 - **Cómo reportar fallas:** pestaña *Issues*, con el ensayo, la celda y el valor esperado. Use **solo datos sintéticos**, nunca datos de casos.
 

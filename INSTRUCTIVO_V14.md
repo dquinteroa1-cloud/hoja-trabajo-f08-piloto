@@ -6,7 +6,7 @@
 
 ## 1. Instalación (una sola vez por computador)
 
-1. En la página del repositorio, entre a *Releases* y descargue `HojaTrabajo_F08_V14_piloto.xlsm`.
+1. En la página del repositorio, abra la carpeta `descarga/`, haga clic en `HojaTrabajo_F08_V14_piloto.xlsm` y use el botón «Download raw file». Para verificar el hash en Windows: `certutil -hashfile HojaTrabajo_F08_V14_piloto.xlsm SHA256` debe dar el SHA-256 del README.
 2. Guárdelo en una carpeta local, por ejemplo `Documentos\Laboratorio\`, y no en OneDrive ni en una carpeta de red.
 3. **Desbloquee el archivo.** Clic derecho sobre el archivo > Propiedades. Si abajo aparece la casilla «Desbloquear», márquela y dé Aceptar. Sin este paso, Excel puede bloquear la macro porque el archivo viene de internet.
 4. Abra el archivo con Excel. Si aparece la barra amarilla, haga clic en «Habilitar edición» y luego en «Habilitar contenido».
